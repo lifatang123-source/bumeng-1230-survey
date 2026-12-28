@@ -617,7 +617,7 @@
       showToast("生成失败，可以直接手机截屏保存哦");
     } finally {
       saveCardBtn.disabled = false;
-      saveCardBtn.textContent = "保存我的闭门预备卡（长图）";
+      saveCardBtn.textContent = "生成预备卡长图（长按可保存相册）";
     }
   }
 

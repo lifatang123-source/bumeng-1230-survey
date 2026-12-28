@@ -91,6 +91,10 @@
         <button id="retrySubmitBtn" class="btn btn-ghost btn-full" type="button">重新同步到云端后台</button>
       </div>
 
+      <div class="save-banner">
+        <span>✦ 滑到底部点击<strong>「生成预备卡长图」</strong>，长按图片即可保存到手机相册</span>
+      </div>
+
       <div id="captureCard" class="editorial-card result-card">
         <header class="brand-header">
           <span class="brand-kicker">捕梦商学 · 淳子</span>
@@ -149,10 +153,10 @@
       </div>
 
       <div class="result-actions">
-        <button id="saveCardBtn" class="btn btn-primary btn-full" type="button">保存我的闭门预备卡（长图）</button>
+        <button id="saveCardBtn" class="btn btn-primary btn-full" type="button">生成预备卡长图（长按可保存相册）</button>
         <button id="restartBtn" class="btn btn-ghost btn-full" type="button">重新自测一份</button>
       </div>
-      <p class="save-tip">微信内点击后，长按生成的图片即可保存到相册</p>
+      <p class="save-tip">点击上方按钮生成图片后，<strong>长按屏幕上的图片</strong>即可保存到相册或发进闭门群</p>
     </section>
   </main>
 
@@ -171,9 +175,10 @@
   <!-- 微信内长按保存图片预览弹窗 -->
   <div id="imagePreviewModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
     <div class="modal-card image-preview-card">
-      <p class="preview-hint">长按下方图片，即可保存到手机相册</p>
+      <div class="preview-hint-pill">👆 请长按下方图片 → 点「保存图片」到相册</div>
       <img id="previewImg" class="preview-img" alt="闭门风格定位预备卡" />
-      <button id="closePreviewBtn" class="btn btn-ghost btn-full" type="button">关闭</button>
+      <p class="preview-sub-hint">长按上方图片可保存到手机相册，或直接转发到闭门群</p>
+      <button id="closePreviewBtn" class="btn btn-ghost btn-full" type="button">保存好了，关闭</button>
     </div>
   </div>
 
