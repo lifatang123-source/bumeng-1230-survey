@@ -258,7 +258,7 @@
           ["Q10 皮相② · 理想镜头画面质感", raw.q10 || row.q08_visual_scene],
           ["Q11 骨相① · 别人怎么向朋友推荐你", raw.q11],
           ["Q12 骨相② · 最想沉淀的数字资产壁垒", raw.q12 || row.q09_story_angle],
-          ["Q13 2027 最想拿到的结果", raw.q13 || row.q02_hope],
+          ["Q13 最想通过自媒体拿到的结果", raw.q13 || row.q02_hope],
           ["Q14 闭门最想听懂的两件事（多选）", (raw.q14 || row.q10_session_topics || []).join("；")],
           ["Q15 直接问淳子的具体问题", raw.q15_question || row.q11_question_to_chunzi || "（未填）"]
         ]
@@ -344,7 +344,7 @@
       .map((t, i) => `${i + 1}. ${t}`)
       .join("\n");
 
-    return `【12.30—31 捕梦商学闭门分享｜15 题风格定位自测脱敏汇总】
+    return `【捕梦商学闭门分享｜15 题风格定位自测脱敏汇总】
 有效答卷总数：${allRows.length} 份（已去除全部微信昵称与账号信息）
 其中「核心已尝试主力」：${allRows.filter((r) => getSegment(r) === "已尝试主力").length} 人，「未启动增量」：${allRows.filter((r) => getSegment(r) === "未启动增量").length} 人
 
@@ -363,7 +363,7 @@ ${countMap((r) => r.q07_first_impression) || "无"}
 五、Q12 最想沉淀的数字资产壁垒分布：
 ${countMap((r) => r.q09_story_angle) || "无"}
 
-六、Q13 2027 最想拿到的结果分布：
+六、Q13 最想通过自媒体拿到的结果分布：
 ${countMap((r) => r.q02_hope) || "无"}
 
 七、Q14 闭门最想听懂的问题（多选）：
@@ -439,7 +439,7 @@ ${q15List || "暂无填写"}`;
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `捕梦商学-1230风格自测回收-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.download = `捕梦商学-风格自测回收-${new Date().toISOString().slice(0, 10)}.csv`;
     a.click();
     URL.revokeObjectURL(url);
     showToast("CSV 表格已导出");
