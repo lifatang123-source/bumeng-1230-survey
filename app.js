@@ -192,7 +192,7 @@
       section: "四 · 锁定闭门期待与连麦登记",
       type: "single",
       badge: "单选",
-      title: "如果 2027 年把风格定位彻底定死了，你最想通过自媒体拿到什么结果？",
+      title: "如果把风格定位彻底定死了，你最想通过自媒体拿到什么结果？",
       options: [
         "做出一张拿得出手的「个人名片」，让同频对的人一眼认出我、信任我",
         "不再追热点拼体力，真正沉淀一份越往后越值钱的长期数字资产",
@@ -207,7 +207,7 @@
       type: "multi",
       maxSelect: 2,
       badge: "多选 · 最多两项",
-      title: "12 月 30—31 日这两晚闭门分享，你最想让我彻底帮你讲透哪两件事？",
+      title: "本期闭门分享，你最想让我彻底帮你讲透哪两件事？",
       options: [
         "怎么一眼看清自己的原生风格，不再盲目抄爆款、越拍越别扭",
         "怎么把妆造、穿搭、场景和气质统一起来，在镜头前既好看又高级",
@@ -223,7 +223,7 @@
       type: "final",
       optional: true,
       badge: "选填 · 直接问淳子",
-      title: "如果 30 号晚上我就坐在你对面，你最想问我哪一个具体问题？",
+      title: "如果此刻我就坐在你对面，你最想问我哪一个具体问题？",
       prompt: "闭门现场有 1v1 连麦定位诊断名额，如果想优先被抽中拆解，可顺手留下称呼（全部选填，可直接点完成）。"
     }
   ];
@@ -543,9 +543,9 @@
     }
 
     const q02Arr = Array.isArray(state.answers.q02) ? state.answers.q02 : [];
-    echoBlocker.textContent = q02Arr.length ? q02Arr.join("；") : "待 12.30 闭门现场拆解";
+    echoBlocker.textContent = q02Arr.length ? q02Arr.join("；") : "待闭门现场拆解";
     echoGoal.textContent = state.answers.q13 || "建立独特的个人名片与长期数字资产";
-    echoImpression.textContent = state.answers.q07 || "待 12.30 闭门一起看清";
+    echoImpression.textContent = state.answers.q07 || "待闭门一起看清";
   }
 
   async function doCloudSubmit() {
@@ -608,7 +608,7 @@
       } else {
         const a = document.createElement("a");
         a.href = dataUrl;
-        a.download = "捕梦商学-1230闭门风格定位预备卡.png";
+        a.download = "捕梦商学-闭门风格定位预备卡.png";
         a.click();
         showToast("已为你保存预备卡长图");
       }
