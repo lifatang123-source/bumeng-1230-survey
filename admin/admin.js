@@ -210,7 +210,7 @@
             </div>
             <div class="resp-time">${formatDateTime(r.submitted_at)}${r.account_handle ? " · " + escapeHtml(r.account_handle) : ""}</div>
             <div class="resp-tags">
-              <span class="mini-tag" style="${seg === "已尝试主力" ? "background:#fbf2e2;color:#8f6b36;font-weight:500;" : ""}">${escapeHtml(seg)}</span>
+              <span class="mini-tag ${seg === "已尝试主力" ? "seg-main" : ""}">${escapeHtml(seg)}</span>
               ${r.q07_first_impression ? `<span class="mini-tag">面相：${escapeHtml(r.q07_first_impression.slice(0, 8))}</span>` : ""}
             </div>
             ${quote ? `<p class="resp-quote">“${escapeHtml(quote)}”</p>` : `<p class="resp-quote" style="color:var(--muted);">卡点：${escapeHtml(r.q03_blocker || r.q01_stage || "—")}</p>`}
@@ -236,7 +236,7 @@
   function openDetail(row) {
     currentDetailRow = row;
     const raw = row.raw_answers || {};
-    const isV2 = row.form_version === "v2.0-15q" || Boolean(raw.q13 || raw.q14);
+    const isV2 = (row.form_version || "").startsWith("v2") || (row.form_version || "").startsWith("v3") || Boolean(raw.q13 || raw.q14);
 
     detailTitle.textContent = (row.wechat_nickname || "").trim() || "匿名姐妹";
     detailSub.textContent = `${getSegment(row)} ｜ 提交于 ${formatDateTime(row.submitted_at)}${row.account_handle ? " ｜ 账号：" + row.account_handle : ""}`;
@@ -256,9 +256,9 @@
           ["Q08 面相② · 自然聊天表达劲儿", raw.q08],
           ["Q09 皮相① · 衣橱与出镜统一度", raw.q09],
           ["Q10 皮相② · 理想镜头画面质感", raw.q10 || row.q08_visual_scene],
-          ["Q11 骨相① · 别人怎么向朋友推荐你", raw.q11],
-          ["Q12 骨相② · 最想沉淀的数字资产壁垒", raw.q12 || row.q09_story_angle],
-          ["Q13 最想通过自媒体拿到的结果", raw.q13 || row.q02_hope],
+          ["Q11 骨相① · 别人怎么向朋友介绍你", raw.q11],
+          ["Q12 骨相② · 《超强个人 IP 叙事文档》壁垒", raw.q12 || row.q09_story_angle],
+          ["Q13 商业变现期待", raw.q13 || row.q02_hope],
           ["Q14 闭门最想听懂的两件事（多选）", (raw.q14 || row.q10_session_topics || []).join("；")],
           ["Q15 直接问淳子的具体问题", raw.q15_question || row.q11_question_to_chunzi || "（未填）"]
         ]

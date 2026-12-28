@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>捕梦商学｜闭门风格自测管理后台</title>
+  <title>DREAM CATCHER · 淳子｜风格型 IP 自测管理后台</title>
   <link rel="stylesheet" href="./admin.css" />
 </head>
 <body>
@@ -11,8 +11,8 @@
     <!-- 登录面板 -->
     <section id="loginView" class="login-wrap">
       <div class="card login-card">
-        <p class="kicker">捕梦商学 · 内部管理后台</p>
-        <h1 class="login-title">闭门风格自测看板</h1>
+        <p class="kicker">DREAM CATCHER · 淳子｜内部管理后台</p>
+        <h1 class="login-title">风格型 IP 自测看板</h1>
         <p class="login-desc">仅限汤汤与淳子授权账号登录查看。游客前端仅支持提交，无法读取任何数据。</p>
 
         <form id="loginForm" class="login-form">
@@ -39,12 +39,12 @@
     <section id="dashboardView" class="dashboard hidden">
       <header class="dash-header">
         <div>
-          <p class="kicker">捕梦商学 · 高质感风格 IP 闭门分享</p>
+          <p class="kicker">DREAM CATCHER · 淳子｜风格型 IP 个人品牌塑造与商业私享</p>
           <h1 class="dash-title">风格定位自测数据看板</h1>
         </div>
         <div class="header-actions">
           <button id="refreshBtn" class="btn btn-ghost" type="button">刷新数据</button>
-          <button id="copyAiBtn" class="btn btn-gold" type="button">一键复制脱敏汇总（喂 AI 写开场）</button>
+          <button id="copyAiBtn" class="btn btn-rose-outline" type="button">一键复制脱敏汇总（喂 AI 写开场）</button>
           <button id="exportCsvBtn" class="btn btn-primary" type="button">导出 CSV / Excel</button>
           <button id="logoutBtn" class="btn btn-ghost" type="button">退出</button>
         </div>
@@ -78,9 +78,9 @@
             <button type="button" class="tab-pill active" data-field="q04_help_types">Q02 真实踩坑（多选）</button>
             <button type="button" class="tab-pill" data-field="q01_stage">Q01 阶段分布</button>
             <button type="button" class="tab-pill" data-field="q10_session_topics">Q14 最想听懂（多选）</button>
-            <button type="button" class="tab-pill" data-field="q02_hope">Q13 最想拿到结果</button>
+            <button type="button" class="tab-pill" data-field="q02_hope">Q13 商业变现期待</button>
             <button type="button" class="tab-pill" data-field="q07_first_impression">Q07 面相第一眼</button>
-            <button type="button" class="tab-pill" data-field="q09_story_angle">Q12 数字资产壁垒</button>
+            <button type="button" class="tab-pill" data-field="q09_story_angle">Q12 个人叙事壁垒</button>
           </div>
         </div>
         <div id="chartBars" class="chart-bars"></div>
@@ -98,8 +98,8 @@
           <select id="statusFilter" class="filter-select">
             <option value="">全部跟进状态</option>
             <option value="未标记">未标记</option>
-            <option value="候选连麦">候选连麦</option>
-            <option value="已约连麦">已约连麦</option>
+            <option value="高意向咨询">高意向咨询</option>
+            <option value="已约1v1">已约1v1</option>
             <option value="已拍500诊断">已拍500诊断</option>
             <option value="已报6980">已报6980</option>
           </select>
@@ -140,15 +140,15 @@
           <label for="detailStatusSelect">跟进标签</label>
           <select id="detailStatusSelect" class="filter-select">
             <option value="未标记">未标记</option>
-            <option value="候选连麦">候选连麦</option>
-            <option value="已约连麦">已约连麦</option>
+            <option value="高意向咨询">高意向咨询</option>
+            <option value="已约1v1">已约1v1</option>
             <option value="已拍500诊断">已拍500诊断</option>
             <option value="已报6980">已报6980</option>
           </select>
         </div>
         <div class="follow-field grow">
-          <label for="detailNoteInput">内部备注（连麦沟通 / 1v1 重点）</label>
-          <input id="detailNoteInput" type="text" class="search-input" placeholder="例如：学过两门课拍过视频，适合 Day 2 连麦" />
+          <label for="detailNoteInput">内部备注（备课拆解 / 500 元 1v1 重点）</label>
+          <input id="detailNoteInput" type="text" class="search-input" placeholder="例如：学过两门课拍过视频，高意向 1v1 诊断" />
         </div>
         <button id="saveFollowBtn" type="button" class="btn btn-primary btn-sm">保存标记</button>
       </div>
