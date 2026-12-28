@@ -39,8 +39,8 @@
 
       const q02Arr = Array.isArray(payload.q02) ? payload.q02 : [];
       const row = {
-        campaign_name: cfg.campaignName || "捕梦商学-高质感风格IP闭门分享",
-        form_version: "v2.0-15q",
+        campaign_name: cfg.campaignName || "捕梦商学-风格型IP闭门分享",
+        form_version: "v3.0-15q-dark",
         source_url: window.location.href.slice(0, 500),
         q01_stage: payload.q01 || null,
         q02_hope: payload.q13 || null,
