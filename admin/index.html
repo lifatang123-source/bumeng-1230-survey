@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>捕梦商学｜12.30 闭门问卷管理后台</title>
+  <title>捕梦商学｜12.30 闭门风格自测管理后台</title>
   <link rel="stylesheet" href="./admin.css" />
 </head>
 <body>
@@ -12,7 +12,7 @@
     <section id="loginView" class="login-wrap">
       <div class="card login-card">
         <p class="kicker">捕梦商学 · 内部管理后台</p>
-        <h1 class="login-title">12.30 闭门问卷看板</h1>
+        <h1 class="login-title">12.30 闭门自测看板</h1>
         <p class="login-desc">仅限汤汤与淳子授权账号登录查看。游客前端仅支持提交，无法读取任何数据。</p>
 
         <form id="loginForm" class="login-form">
@@ -40,7 +40,7 @@
       <header class="dash-header">
         <div>
           <p class="kicker">捕梦商学 · 12.30—31 闭门分享</p>
-          <h1 class="dash-title">课前期待问卷数据看板</h1>
+          <h1 class="dash-title">风格定位自测数据看板</h1>
         </div>
         <div class="header-actions">
           <button id="refreshBtn" class="btn btn-ghost" type="button">刷新数据</button>
@@ -57,30 +57,30 @@
           <strong id="statTotal" class="stat-value">0</strong>
         </div>
         <div class="card stat-card">
-          <span class="stat-label">今日新增</span>
-          <strong id="statToday" class="stat-value">0</strong>
+          <span class="stat-label">核心已尝试主力（已在做/学过课/拍过）</span>
+          <strong id="statMain" class="stat-value">0</strong>
         </div>
         <div class="card stat-card">
           <span class="stat-label">留了连麦昵称</span>
           <strong id="statContact" class="stat-value">0</strong>
         </div>
         <div class="card stat-card">
-          <span class="stat-label">写了真实提问（Q05/Q11）</span>
+          <span class="stat-label">写了具体提问（Q15）</span>
           <strong id="statQuotes" class="stat-value">0</strong>
         </div>
       </div>
 
-      <!-- 备课高频统计折叠面板 -->
+      <!-- 备课高频统计面板 -->
       <section class="card analytics-card">
         <div class="section-head">
           <h2>核心选题与卡点实时分布（备课速览）</h2>
           <div class="tab-pills" id="chartTabs">
-            <button type="button" class="tab-pill active" data-field="q03_blocker">Q03 最大卡点</button>
-            <button type="button" class="tab-pill" data-field="q10_session_topics">Q10 最想听懂（多选）</button>
-            <button type="button" class="tab-pill" data-field="q01_stage">Q01 当前阶段</button>
-            <button type="button" class="tab-pill" data-field="q02_hope">Q02 最盼改变</button>
+            <button type="button" class="tab-pill active" data-field="q04_help_types">Q02 真实踩坑（多选）</button>
+            <button type="button" class="tab-pill" data-field="q01_stage">Q01 阶段分布</button>
+            <button type="button" class="tab-pill" data-field="q10_session_topics">Q14 最想听懂（多选）</button>
+            <button type="button" class="tab-pill" data-field="q02_hope">Q13 最想拿到结果</button>
             <button type="button" class="tab-pill" data-field="q07_first_impression">Q07 面相第一眼</button>
-            <button type="button" class="tab-pill" data-field="q08_visual_scene">Q08 皮相画面</button>
+            <button type="button" class="tab-pill" data-field="q09_story_angle">Q12 数字资产壁垒</button>
           </div>
         </div>
         <div id="chartBars" class="chart-bars"></div>
@@ -89,7 +89,12 @@
       <!-- 筛选条 -->
       <section class="card filter-card">
         <div class="filter-row">
-          <input id="searchInput" type="search" class="search-input" placeholder="搜索微信昵称、账号名、Q05 原话或 Q11 提问…" />
+          <input id="searchInput" type="search" class="search-input" placeholder="搜索微信昵称、账号名、提问关键词…" />
+          <select id="segmentFilter" class="filter-select">
+            <option value="">全部人群分流</option>
+            <option value="已尝试主力">核心已尝试主力</option>
+            <option value="未启动增量">未启动增量</option>
+          </select>
           <select id="statusFilter" class="filter-select">
             <option value="">全部跟进状态</option>
             <option value="未标记">未标记</option>
@@ -97,14 +102,6 @@
             <option value="已约连麦">已约连麦</option>
             <option value="已拍500诊断">已拍500诊断</option>
             <option value="已报6980">已报6980</option>
-          </select>
-          <select id="stageFilter" class="filter-select">
-            <option value="">全部阶段（Q01）</option>
-            <option value="心里有点动念头，但还没开始发内容">动念头未开始</option>
-            <option value="试着发过一些，总觉得不够像自己或不够好看，半途停下来了">拍一半停了</option>
-            <option value="一直在发，有关注和点赞，但很少有人真正来咨询或链接我">持续发无咨询</option>
-            <option value="已经有自己的业务或客户，想让更多同频合适的人通过内容找到我">已有业务拓客</option>
-            <option value="其他，暂时说不清">其他</option>
           </select>
           <label class="checkbox-pill">
             <input id="onlyContactCheck" type="checkbox" />
@@ -151,7 +148,7 @@
         </div>
         <div class="follow-field grow">
           <label for="detailNoteInput">内部备注（连麦沟通 / 1v1 重点）</label>
-          <input id="detailNoteInput" type="text" class="search-input" placeholder="例如：38岁美业，适合 Day 2 连麦" />
+          <input id="detailNoteInput" type="text" class="search-input" placeholder="例如：学过两门课拍过视频，适合 Day 2 连麦" />
         </div>
         <button id="saveFollowBtn" type="button" class="btn btn-primary btn-sm">保存标记</button>
       </div>
