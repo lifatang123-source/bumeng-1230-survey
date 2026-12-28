@@ -213,7 +213,7 @@
         "怎么把妆造、穿搭、场景和气质统一起来，在镜头前既好看又高级",
         "怎么跳出“干货工具人”，把真实经历提炼成别人抄不走的独特标签",
         "风格定好之后，怎么用短视频和直播持续攒出属于自己的数字资产",
-        "想直接看淳子现场连麦拆解真实案例，照着学底层思路"
+        "想直接看淳子现场拆解真实案例，照着学底层思路"
       ]
     },
     {
@@ -224,7 +224,7 @@
       optional: true,
       badge: "选填 · 直接问淳子",
       title: "如果此刻我就坐在你对面，你最想问我哪一个具体问题？",
-      prompt: "闭门现场有 1v1 连麦定位诊断名额，如果想优先被抽中拆解，可顺手留下称呼（全部选填，可直接点完成）。"
+      prompt: "淳子会挑典型问题在闭门现场拆解，如果想优先看到你的问题，可顺手留下称呼（全部选填，可直接点完成）。"
     }
   ];
 
@@ -472,7 +472,7 @@
     qGroup.appendChild(textarea);
 
     const nickGroup = document.createElement("div");
-    nickGroup.innerHTML = `<label class="field-label" for="nickInput">你的微信昵称（选填，用于优先对接现场连麦）</label>`;
+    nickGroup.innerHTML = `<label class="field-label" for="nickInput">你的微信昵称（选填，方便闭门优先回应你的问题）</label>`;
     const nickInput = document.createElement("input");
     nickInput.id = "nickInput";
     nickInput.type = "text";
