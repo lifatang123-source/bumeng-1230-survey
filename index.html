@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>如果你做个人 IP，谁会想起你？｜捕梦商学 12.30—31 闭门分享课前问卷</title>
-  <meta name="description" content="12 月 30—31 日捕梦者闭门分享课前期待问卷。共 12 题，约 2—3 分钟，两道文字题均可跳过。" />
+  <title>做自媒体，你的「风格定位」对了吗？｜捕梦商学 12.30—31 闭门自测</title>
+  <meta name="description" content="12 月 30—31 日捕梦商学闭门分享课前 3 分钟风格定位自测。共 15 题，先找准你的面相、皮相、骨相，做出真正属于自己的数字资产。" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -27,39 +27,38 @@
           <span></span><i>✦</i><span></span>
         </div>
 
-        <h1 class="hero-title">如果你做个人 IP，<br />谁会想起你？</h1>
-        <p class="hero-subtitle">12 月 30—31 日闭门分享 · 课前期待问卷</p>
+        <h1 class="hero-title">做自媒体，<br />你的「风格定位」对了吗？</h1>
+        <p class="hero-subtitle">12 月 30—31 日闭门分享 · 课前 3 分钟自测</p>
 
         <div class="letter-box">
           <p class="letter-lead">我是淳子。</p>
-          <p>来听闭门分享之前，我想先请你花两三分钟，想一个人。</p>
-          <p>这几年，不管是生活里还是工作上，有没有谁碰到一件拿不准的事，第一反应就是来问你？也许你只用了十分钟，就帮她想清楚了一个困扰很久的问题，或者帮她挑对了一样东西、避开了一个坑。</p>
-          <p>我想知道你现在走到了哪一步、最在意什么，以及这次闭门最希望我帮你讲透什么。还没发过视频、或者之前拍一半停了，都一样可以填。</p>
+          <p>这一年我看了两百多个账号，发现一个特别扎心的真相：很多人做不起来，根本不是不会剪辑、不够努力，而是<strong>内容是别人的，脸和气场是自己的</strong>——风格定位没对上，越学套路越别扭。</p>
+          <p>追热点、当干货工具人迟早会累死，只有长在你自己风格上的表达，才能沉淀成越往后越值钱的个人名片和数字资产。</p>
+          <p>花 3 分钟填完下面 15 道题，帮我摸清你现在的卡点，30—31 号两晚我们直接把你的风格定位讲透。</p>
         </div>
 
         <div class="meta-pills">
-          <span class="pill">共 12 题</span>
-          <span class="pill">约 2—3 分钟</span>
-          <span class="pill">两道文字题可跳过</span>
+          <span class="pill">共 15 题</span>
+          <span class="pill">约 3 分钟</span>
+          <span class="pill">结尾生成专属预备卡</span>
         </div>
 
         <button id="startBtn" class="btn btn-primary btn-full" type="button">
-          <span>开始填写</span>
+          <span>开始自测</span>
           <span class="btn-arrow">→</span>
         </button>
-
       </div>
     </section>
 
     <!-- 2. 逐题答题页 -->
     <section id="quizView" class="view">
       <div class="quiz-topbar">
-        <span id="sectionTag" class="section-tag">一 · 先聊聊，你为什么想开始</span>
-        <span id="progressCount" class="progress-count">01 / 12</span>
+        <span id="sectionTag" class="section-tag">一 · 现状与踩坑</span>
+        <span id="progressCount" class="progress-count">01 / 15</span>
       </div>
 
       <div class="progress-track" aria-hidden="true">
-        <div id="progressFill" class="progress-fill" style="width: 8.33%"></div>
+        <div id="progressFill" class="progress-fill" style="width: 6.67%"></div>
       </div>
 
       <article class="editorial-card question-card">
@@ -74,73 +73,73 @@
         <div id="questionBody" class="question-body"></div>
 
         <div id="insightNote" class="insight-note hidden"></div>
-        <div id="transitionNote" class="transition-note hidden"></div>
 
         <footer class="quiz-actions">
           <button id="prevBtn" class="btn btn-ghost" type="button">← 上一题</button>
           <div class="quiz-actions-right">
-            <button id="skipBtn" class="btn btn-subtle hidden" type="button">跳过此题</button>
+            <button id="skipBtn" class="btn btn-subtle hidden" type="button">跳过</button>
             <button id="nextBtn" class="btn btn-primary hidden" type="button">下一题 →</button>
           </div>
         </footer>
       </article>
     </section>
 
-    <!-- 3. 提交后高定卡片页 -->
+    <!-- 3. 提交后双分流高定预备卡页 -->
     <section id="resultView" class="view">
       <div id="syncStatusBar" class="sync-status-bar hidden"></div>
+      <div id="retryRow" class="hidden" style="margin-bottom: 12px;">
+        <button id="retrySubmitBtn" class="btn btn-ghost btn-full" type="button">重新同步到云端后台</button>
+      </div>
 
       <div id="captureCard" class="editorial-card result-card">
         <header class="brand-header">
           <span class="brand-kicker">捕梦商学 · 淳子</span>
           <span class="brand-divider"></span>
-          <span class="brand-meta">闭门听课预备卡</span>
+          <span class="brand-meta">闭门风格定位预备卡</span>
         </header>
 
-        <div class="result-badge">✦ 已完成课前思考</div>
-        <h1 class="result-title">谢谢你认真写完</h1>
-        <p class="result-intro">
-          12 月 30—31 日来听闭门分享时，请带上你刚才想到的那个人，和她问过你的那句话。
-        </p>
+        <div id="resultBadge" class="result-badge">✦ 风格定位自测完成</div>
+        <h1 id="resultTitle" class="result-title">你离独特的个人 IP，只差定死「风格定位」这一步</h1>
+        <p id="resultIntro" class="result-intro"></p>
 
         <div class="summary-echo">
           <div class="echo-row">
-            <span class="echo-label">最想讲给谁听</span>
-            <span id="echoAudience" class="echo-value">—</span>
-          </div>
-          <div id="echoQuestionRow" class="echo-row hidden">
-            <span class="echo-label">带进直播间的那句话</span>
-            <span id="echoQuestion" class="echo-value echo-quote"></span>
+            <span class="echo-label">你现在最戳中的卡点</span>
+            <span id="echoBlocker" class="echo-value">—</span>
           </div>
           <div class="echo-row">
-            <span class="echo-label">你的第一眼原生气质</span>
+            <span class="echo-label">你最想拿到的 2027 结果</span>
+            <span id="echoGoal" class="echo-value">—</span>
+          </div>
+          <div class="echo-row">
+            <span class="echo-label">你的面相第一眼气场</span>
             <span id="echoImpression" class="echo-value">—</span>
           </div>
         </div>
 
         <div class="three-details">
-          <p class="details-heading">这两晚，我们会沿着同一个真实话题，一起看清三个细节</p>
+          <p class="details-heading">12 月 30—31 日这两晚，我们把风格定位拆成三步讲透</p>
           <ul class="details-list">
             <li>
               <span class="detail-idx">01</span>
-              <span><strong>面相 · 静音三秒</strong>：第一眼，她看到了你的什么气质？</span>
+              <span><strong>面相定气质</strong>：顺着你天生的第一眼气场选方向，不再硬演别人、越拍越别扭。</span>
             </li>
             <li>
               <span class="detail-idx">02</span>
-              <span><strong>皮相 · 打开声音</strong>：她为什么会欣赏你的审美、信任你的专业？</span>
+              <span><strong>皮相定质感</strong>：不靠改五官，把穿搭、妆造、场景和长板统一起来，镜头前好看又高级。</span>
             </li>
             <li>
               <span class="detail-idx">03</span>
-              <span><strong>骨相 · 听完故事</strong>：她会因为哪句话，把你推荐给身边的朋友？</span>
+              <span><strong>骨相定壁垒</strong>：跳出干货工具人，把真实经历和态度立成别人抄不走的长期数字资产。</span>
             </li>
           </ul>
         </div>
 
         <div class="fill-blank-box">
-          <p class="blank-eyebrow">来之前，可以顺手在备忘录里写下</p>
-          <p class="blank-line">“下次你遇到 <span class="blank-slot" id="blankTopic">＿＿＿＿＿＿</span>，可以来找我。”</p>
-          <p class="blank-sub">听完这两晚闭门，再试着补上：<span style="white-space:nowrap;">“因为我 ＿＿＿＿。”</span></p>
-          <p class="blank-caption">这句话，就是你送给自己的第一版高质感 IP 介绍。</p>
+          <p class="blank-eyebrow">送给即将走进闭门直播间的你</p>
+          <p class="blank-line">刷再多爆款技巧，只要「风格定位」没对上，发多少条都在替别人做嫁衣。</p>
+          <p class="blank-sub">一旦风格定准了，你不用演戏、不用拼体力追热点，每一条内容都会真正沉淀成属于你的个人名片与数字资产。</p>
+          <p class="blank-caption">带上你刚刚选出的卡点，这两晚我们一起把风格定位一次定死。</p>
         </div>
 
         <footer class="card-signature">
@@ -150,17 +149,17 @@
       </div>
 
       <div class="result-actions">
-        <button id="saveCardBtn" class="btn btn-primary btn-full" type="button">保存我的闭门听课预备卡（长图）</button>
-        <button id="restartBtn" class="btn btn-ghost btn-full" type="button">重新填写一份</button>
+        <button id="saveCardBtn" class="btn btn-primary btn-full" type="button">保存我的闭门预备卡（长图）</button>
+        <button id="restartBtn" class="btn btn-ghost btn-full" type="button">重新自测一份</button>
       </div>
-      <p class="save-tip">若微信内无法直接下载，点击后可长按生成的图片保存到相册</p>
+      <p class="save-tip">微信内点击后，长按生成的图片即可保存到相册</p>
     </section>
   </main>
 
   <!-- 恢复进度轻弹窗 -->
   <div id="resumeModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="resumeTitle">
     <div class="modal-card">
-      <h3 id="resumeTitle" class="modal-title">检测到你上次的填写记录</h3>
+      <h3 id="resumeTitle" class="modal-title">检测到你上次的自测记录</h3>
       <p id="resumeText" class="modal-desc">你可以接着上次继续填，或者重新开始。</p>
       <div class="modal-actions">
         <button id="resumeContinueBtn" class="btn btn-primary btn-full" type="button">继续上次进度</button>
@@ -173,7 +172,7 @@
   <div id="imagePreviewModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
     <div class="modal-card image-preview-card">
       <p class="preview-hint">长按下方图片，即可保存到手机相册</p>
-      <img id="previewImg" class="preview-img" alt="闭门听课预备卡" />
+      <img id="previewImg" class="preview-img" alt="闭门风格定位预备卡" />
       <button id="closePreviewBtn" class="btn btn-ghost btn-full" type="button">关闭</button>
     </div>
   </div>
