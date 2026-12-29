@@ -1,230 +1,332 @@
 (function () {
-  const STORAGE_KEY = "bumeng_style_ip_survey_v3_15q";
-
-  const UNSTARTED_OPTION = "还没正式开始，一直想做但不知道从哪下手";
+  const STORAGE_KEY = "bumeng_signature_style_v4_15q";
 
   const QUESTIONS = [
     {
       id: "q01",
-      num: "Q01",
-      section: "一 · 现状与踩坑",
-      type: "single",
-      badge: "单选",
-      title: "你和个人 IP / 自媒体现在走到哪一步了？",
-      options: [
-        UNSTARTED_OPTION,
-        "自己拍过／发过一些内容，但总觉得别扭、没起色",
-        "学过不少自媒体课，道理听了一堆，落到自己身上还是做不起来",
-        "花钱请人拍过／投过成本，或一直在坚持更新，但效果远不如预期"
-      ]
+      num: "01",
+      section: "认识你",
+      type: "text",
+      badge: "填写 · 必答",
+      title: "你目前所在的城市？",
+      placeholder: "例如：上海、长沙、北京、深圳、海外等"
     },
     {
       id: "q02",
-      num: "Q02",
-      section: "一 · 现状与踩坑",
-      type: "multi",
-      maxSelect: 2,
-      badge: "多选 · 最多两项",
-      title: "下面哪种情况最戳中你现在的真实处境？",
+      num: "02",
+      section: "认识你",
+      type: "single",
+      badge: "单选 · 必答",
+      title: "你的年龄段？",
       options: [
-        "学过不少课、买过资料，越学越乱，落到自己身上还是不知道怎么定位和开拍",
-        "抄过别人的爆款文案／模板，人家 10 万+，我一讲就怪怪的、没流量",
-        "花钱拍过视频或试过合作团队，结果拍出来不像自己、钱花了没效果",
-        "一直老老实实讲干货，把自己做成了“免费工具人”，没获客也没变现",
-        "还没正式开拍，怕一上来瞎拍成土味视频、白费心力，想先找准方向再动"
-      ]
+        "25 岁以下",
+        "25—34 岁",
+        "35—44 岁",
+        "45—54 岁",
+        "55 岁及以上"
+      ],
+      quote: "时间和经验，是一个人最大的复利。"
     },
     {
       id: "q03",
-      num: "Q03",
-      section: "一 · 现状与踩坑",
-      type: "single",
-      badge: "单选",
-      title: "你刷到的博主里，哪一种「风格型 IP」状态最让你向往？",
+      num: "03",
+      section: "认识你",
+      type: "multi",
+      badge: "多选 · 必答",
+      title: "你目前所在的行业及职业状态？",
+      allowOther: true,
+      otherPlaceholder: "请补充你的行业或职业状态",
       options: [
-        "不用夸张演戏、也不喊口号，淡淡聊几句就让人很信服",
-        "视听画面高级统一、穿搭有审美，一眼看过去就觉得“她活得很通透、很值钱”",
-        "观点犀利有态度，敢说真话，粉丝不是来凑热闹而是冲着她这个人来付费",
-        "很有亲和力和生活质感，像身边最懂生活的厉害姐姐，让人忍不住一直追更"
-      ]
+        "教育培训、知识付费",
+        "美业、服装、形象管理",
+        "医疗、健康、养生",
+        "心理、情感、身心成长",
+        "金融、保险、法律",
+        "互联网、新媒体、电商",
+        "企业管理、商业咨询",
+        "实体经营、传统生意",
+        "艺术、设计、文化创意",
+        "中国传统文化、国学",
+        "体制内、事业单位",
+        "企业职员",
+        "企业主、创业者",
+        "自由职业者",
+        "全职妈妈、家庭主妇",
+        "退休、半退休",
+        "其他"
+      ],
+      quote: "AI 时代，所有行业都值得用个人 IP 重新做一遍。"
     },
     {
       id: "q04",
-      num: "Q04",
-      section: "二 · 拆穿死穴：为什么光靠技巧起不来",
+      num: "04",
+      section: "找到你的方向",
       type: "single",
-      badge: "单选",
-      title: "你有没有过这种体验：照着大博主的爆款模板拍，结果拍出来连自己都看不下去？",
+      badge: "单选 · 必答",
+      title: "你有做过个人 IP 的经验吗？",
       options: [
-        "太有了！照着别人拍，越拍越别扭、越不像自己",
-        "还没拍，但刷到那些很火的模板就觉得太土太假，我实在下不去手",
-        "照着拍过，明明讲得挺认真，但数据很差，不知道问题出在哪",
-        "没抄过模板，但也不知道自己到底该怎么写选题、怎么拍才对味"
+        "完全没有，最近开始感兴趣",
+        "学习过相关课程，还没有正式开始",
+        "尝试过发布作品，没有坚持下来",
+        "正在持续更新，还没有明显的结果",
+        "已经积累了一定的粉丝和影响力",
+        "已经通过个人 IP 实现商业变现"
       ],
-      insightHtml:
-        "很多账号起不来，不是内容不好，是「人」和「内容」没对上。内容是别人的，脸和气场是自己的——<strong>风格定位必须走在脚本和拍摄前面</strong>。"
+      quote: "今天，永远是未来十年最早的一天。"
     },
     {
       id: "q05",
-      num: "Q05",
-      section: "二 · 拆穿死穴：为什么光靠技巧起不来",
-      type: "single",
-      badge: "单选",
-      title: "一想到拍短视频或开直播，你最头疼、最怕出现哪种情况？",
+      num: "05",
+      section: "找到你的方向",
+      type: "multi",
+      badge: "多选 · 必答",
+      title: "你希望自己的个人 IP 定位在哪些领域？",
+      allowOther: true,
+      otherPlaceholder: "请补充你希望定位的领域",
       options: [
-        "像在背稿子或念 PPT，口播干巴巴的，一点活人感都没有",
-        "灯光、布景、穿搭一上镜就显乱，明明线下挺有气质，进镜头掉一半",
-        "选题东一榔头西一棒槌，分不清哪些引流量、哪些立人设、哪些能获客",
-        "拍了没几条觉得别扭尴尬，被熟人刷到浑身不自在，干脆停更"
-      ]
+        "女性成长、个人提升",
+        "两性情感、婚姻关系",
+        "心理咨询、身心疗愈",
+        "玄学、星盘、塔罗",
+        "中国传统文化、国学",
+        "商业创业、财富成长",
+        "职场发展、个人管理",
+        "时尚穿搭、形象美学",
+        "美容护肤、抗衰管理",
+        "健康养生、运动健身",
+        "家庭教育、亲子关系",
+        "生活方式、品质生活",
+        "艺术审美、文化创意",
+        "专业知识、技能分享",
+        "个人经历、人生感悟",
+        "其他",
+        "还没有明确方向"
+      ],
+      quote: "好的定位，是天赋、热爱与市场需求的交集。"
     },
     {
       id: "q06",
-      num: "Q06",
-      section: "二 · 拆穿死穴：为什么光靠技巧起不来",
-      type: "single",
-      badge: "单选",
-      title: "如果让你持续做 3 个月个人品牌，下面哪种方式最让你扛不住？",
+      num: "06",
+      section: "你想影响谁",
+      type: "multi",
+      badge: "多选 · 必答",
+      title: "你希望通过个人 IP 获得什么？",
       options: [
-        "每天拼体力追热点、改爆款标题，越做越像流水线打工人",
-        "为了博眼球去演夸张情绪、卖惨或制造焦虑，打心里抵触",
-        "辛辛苦苦讲专业干货，只招来同行点赞，完全接不住高客单变现",
-        "一开始没想清楚商业变现路径，拍二三十条没正反馈，心气直接耗光"
+        "建立个人影响力和知名度",
+        "拥有更多表达自己、展示自己的机会",
+        "链接更优质的人脉和圈层",
+        "为现有事业获得更多精准客户",
+        "开辟第二职业和新的收入来源",
+        "打造属于自己的品牌和事业",
+        "积累长期的数字资产",
+        "获得更多人生选择权和自由"
       ],
-      insightHtml:
-        "真正走得远的<strong>「风格型 IP」</strong>，靠的不是拼体力追热点，而是把 <strong>IP 定位 × 风格塑造 × 商业变现</strong>连成一条线——用 IP 表达自己，用能力选择人生。"
+      quote: "用 IP 表达自己，有能力选择人生"
     },
     {
       id: "q07",
-      num: "Q07",
-      section: "三 · 三维风格自查：面相 · 皮相 · 骨相",
-      type: "single",
-      badge: "单选 · 面相①",
-      title: "把你的视频静音看 3 秒，陌生人第一眼最容易觉得你是哪种气场？",
-      options: [
-        "温和舒服，让人一见就放松，像很好聊的朋友",
-        "大气利落，气场很稳，一看就像能拿主意的人",
-        "清醒克制，有分寸感，自带一种高级的距离感",
-        "鲜活抓眼，很有感染力，镜头前一眼就能记住",
-        "总有人说，第一眼看我和熟了之后完全是两个人",
-        "没注意过，也说不太清自己给人的第一印象"
-      ]
+      num: "07",
+      section: "你想影响谁",
+      type: "multi-grouped",
+      badge: "多选 · 必答",
+      title: "你希望通过个人 IP 吸引哪些核心客群？",
+      groups: [
+        {
+          label: "一、二、三线城市",
+          items: [
+            { value: "Gen Z（Z 世代）", title: "Gen Z（Z 世代）", desc: "24 岁以下，学生或初入职场，追求个性、兴趣和潮流。" },
+            { value: "新锐白领", title: "新锐白领", desc: "25—35 岁，事业上升期，注重个人成长、品质与生活效率。" },
+            { value: "精致妈妈", title: "精致妈妈", desc: "25—35 岁，已婚有孩，关注家庭教育、生活品质和自我提升。" },
+            { value: "都市蓝领", title: "都市蓝领", desc: "25—35 岁，关注实用性、性价比和生活改善。" },
+            { value: "资深中产", title: "资深中产", desc: "36—50 岁，具有一定经济积累，重视品质、服务和长期价值。" },
+            { value: "都市银发", title: "都市银发", desc: "50 岁以上，退休或半退休，关注健康养生、精神生活和家庭关系。" }
+          ]
+        },
+        {
+          label: "四线及以下城市",
+          items: [
+            { value: "小镇青年", title: "小镇青年", desc: "35 岁及以下，关注潮流、娱乐、个人发展和消费体验。" },
+            { value: "小镇中老年", title: "小镇中老年", desc: "36 岁以上，重视健康、家庭、实用性和熟人信任。" }
+          ]
+        },
+        {
+          label: "方向待定",
+          items: [
+            { value: "尚未明确自己的目标客群", title: "尚未明确自己的目标客群", desc: "" }
+          ]
+        }
+      ],
+      quote: "你的表达，决定了谁会向你走来。"
     },
     {
       id: "q08",
-      num: "Q08",
-      section: "三 · 三维风格自查：面相 · 皮相 · 骨相",
-      type: "single",
-      badge: "单选 · 面相②",
-      title: "如果让你自然开口聊一个话题，哪种口播劲儿最贴合平时的你？",
+      num: "08",
+      section: "你的生意与创作主场",
+      type: "multi",
+      badge: "多选 · 必答",
+      title: "未来，你希望通过哪些方式实现个人 IP 变现？",
       options: [
-        "讲犀利判断、拆行业／人性真相，帮人点破迷糊",
-        "讲审美、生活品质与个人选择，让人看着觉得高级、向往",
-        "像朋友一样讲真实经历、细腻陪伴和避坑心得，让人卸下防备",
-        "讲专业经验、具体方法和踩过的实战坑，帮人少走弯路"
+        "一对一付费咨询",
+        "个人专业服务",
+        "知识付费、线上课程",
+        "线下课程、工作坊",
+        "读书会、主题沙龙",
+        "付费社群、会员制",
+        "私教、长期陪跑",
+        "带货、好物推荐",
+        "快团团、社群团购",
+        "朋友圈、私域卖货",
+        "品牌合作",
+        "打造自己的产品或品牌",
+        "为现有生意、门店引流获客",
+        "资源链接、项目合作",
+        "暂时还没有想清楚"
       ],
-      insightHtml:
-        "<strong>面相决定你的内容方向与口播风格。</strong> 淳子最早讲疗愈、心理学、育儿都不起号，因为自己是典型攻击型长相；一转商业、识人辨人和野心，流量完全不一样。顺着原生气场定方向，口播才能松弛又抓人。"
+      quote: "好的商业模式，也应该成全你想要的生活。"
     },
     {
       id: "q09",
-      num: "Q09",
-      section: "三 · 三维风格自查：面相 · 皮相 · 骨相",
-      type: "single",
-      badge: "单选 · 皮相①",
-      title: "看看你现在的出镜状态（衣橱、妆造、灯光布景），最接近哪种情况？",
+      num: "09",
+      section: "你的生意与创作主场",
+      type: "multi",
+      grid: 2,
+      badge: "多选 · 必答",
+      title: "你平时最熟悉、经常使用哪些平台？",
+      allowOther: true,
+      otherPlaceholder: "请补充你常用的其他平台",
       options: [
-        "比较散，一会儿职场、一会儿温柔、一会儿居家，没有固定记忆点",
-        "平时线下穿得还不错，但一上镜就被灯光、布景和美颜色彩拉低了质感",
-        "总盯着五官小瑕疵，越拍越焦虑，不知道怎么通过风格定妆放大长板",
-        "已经有一点个人审美基础，但想系统升级成高级统一的视听与镜头表现力"
+        "抖音",
+        "小红书",
+        "微信视频号",
+        "微信公众号",
+        "微信朋友圈",
+        "小宇宙播客",
+        "B 站",
+        "快手",
+        "微博",
+        "海外社交媒体",
+        "其他"
       ]
     },
     {
       id: "q10",
-      num: "Q10",
-      section: "三 · 三维风格自查：面相 · 皮相 · 骨相",
-      type: "single",
-      badge: "单选 · 皮相②",
-      title: "你最希望别人在屏幕里看到的你，是哪种视听与画面质感？",
+      num: "10",
+      section: "选择你的表达方式",
+      type: "multi",
+      grid: 2,
+      badge: "多选 · 必答",
+      title: "未来，你希望在哪些平台打造自己的个人 IP？",
       options: [
-        "利落高级的工作室／书房场景，穿搭挺括有型，自带专业说服力",
-        "自然光下的高质感美学空间或茶桌客厅，松弛克制，像杂志大片",
-        "带着真实工作现场、作品或服务过程，边做边聊特别有信任感",
-        "还没定准，很想先看清自己的风格定妆、服饰搭配和镜头表现力"
+        "抖音",
+        "小红书",
+        "微信视频号",
+        "微信公众号",
+        "微信朋友圈",
+        "小宇宙播客",
+        "B 站",
+        "快手",
+        "微博",
+        "海外社交媒体",
+        "还不确定，希望找到适合自己的平台"
       ],
-      insightHtml:
-        "<strong>皮相的核心是 less is more，把你的长板最大化。</strong> 从服饰搭配、风格定妆到灯光布景、声音节奏与情绪表达，整体克制统一，才是别人一眼记住的品牌辨识度。"
+      quote: "选对平台，让你的优势被更多对的人看见。"
     },
     {
       id: "q11",
-      num: "Q11",
-      section: "三 · 三维风格自查：面相 · 皮相 · 骨相",
-      type: "single",
-      badge: "单选 · 骨相①",
-      title: "如果刷到你的人要向朋友介绍你，她现在能脱口说出什么？",
+      num: "11",
+      section: "选择你的表达方式",
+      type: "multi",
+      badge: "多选 · 必答",
+      title: "你更希望通过哪种内容形式表达自己？",
       options: [
-        "说不太出来，好像只记得我的职业或身份，没什么差异化标签",
-        "只记得我发过一些干货或日常，记不住“我这个人到底有什么态度”",
-        "我有很多关键经历和专业积累，但梳理不成一句有记忆点的个人叙事",
-        "已经有一点个人特色，但还不够锋利，想提纯成一眼记住的品牌标签"
-      ]
+        "真人出镜、短视频口播",
+        "Vlog、生活记录",
+        "图文笔记、图片贴文",
+        "文字卡片、观点金句",
+        "公众号长文、深度写作",
+        "播客、音频表达",
+        "直播分享、实时互动",
+        "访谈、人物对话",
+        "不露脸的视频创作",
+        "AI 辅助内容创作",
+        "还在探索适合自己的形式"
+      ],
+      quote: "表达有很多种，找到最能释放你天赋的那一种。"
     },
     {
       id: "q12",
-      num: "Q12",
-      section: "三 · 三维风格自查：面相 · 皮相 · 骨相",
-      type: "single",
-      badge: "单选 · 骨相②",
-      title: "如果现在要梳理一份属于你的《超强个人 IP 叙事文档》，你最想把哪一块立成壁垒？",
+      num: "12",
+      section: "发现你的原生风格",
+      type: "multi",
+      badge: "多选 · 必答",
+      title: "你日常的穿搭更偏向哪种风格？",
       options: [
-        "我在专业领域或行业里攒下的真本事和独到判断力",
-        "我在人生关键节点做过的选择、转折与独特活法",
-        "我自己踩过的真实坑、走过的低谷和一路蜕变的故事",
-        "还没想明白自己最值钱的筹码在哪，很想让淳子帮我一眼拎出来"
+        "明艳时尚，有视觉冲击力",
+        "干练利落，偏商务精英感",
+        "温柔知性，优雅有女人味",
+        "清冷极简，注重高级质感",
+        "自然松弛，舒适有亲和力",
+        "个性鲜明，有独特的审美表达",
+        "风格多变，没有固定类型"
       ],
-      insightHtml:
-        "<strong>骨相是最核心的维度，就是你的《超强个人 IP 叙事文档》。</strong> 鸡汤和模板人人能抄，但你的关键经历、专业积累与个人选择，才是别人拿不走的长期数字资产。"
+      quote: "审美，是一个人无声的自我介绍。"
     },
     {
       id: "q13",
-      num: "Q13",
-      section: "四 · 商业变现与闭门期待",
-      type: "single",
-      badge: "单选 · 变现期待",
-      title: "把「风格型 IP」立住之后，你最想打通哪一步商业结果？",
+      num: "13",
+      section: "发现你的原生风格",
+      type: "multi",
+      badge: "多选 · 必答",
+      title: "你认为自己最有潜力被放大的个人特质是什么？",
       options: [
-        "做出拿得出手的个人名片，让同频精准客户一眼认出我、主动找来",
-        "打通「获客型短视频 ＋ 直播联动」，稳稳把公域流量转进私域",
-        "梳理清高客单服务设计与报价，在朋友圈和私域一对一稳稳成交",
-        "先跑通一条清晰适合自己的个人变现路径，用能力选择人生"
-      ]
+        "外在形象与个人气质",
+        "独特的审美和生活品位",
+        "鲜明的个性和人格魅力",
+        "多年的行业经验和专业能力",
+        "丰富的人生经历和故事",
+        "独特的思想、认知和判断力",
+        "表达能力和情绪感染力",
+        "已有的客户、人脉和圈层资源",
+        "自己做出来的事业和商业成绩",
+        "还没有发现自己的独特价值"
+      ],
+      quote: "你越是自己，越有风格。"
     },
     {
       id: "q14",
-      num: "Q14",
-      section: "四 · 商业变现与闭门期待",
-      type: "multi",
-      maxSelect: 2,
-      badge: "多选 · 最多两项",
-      title: "本期闭门分享，你最想让我重点帮你讲透哪两件事？",
-      options: [
-        "怎么用「面相·皮相·骨相」一次定死风格定位与个人差异化标签",
-        "怎么做好高质感视听设计、风格定妆与镜头表现力，上镜既好看又高级",
-        "怎么设计流量、人设、获客三类选题，用 AI 辅助改稿又不丢个人语气",
-        "27 年自媒体 3.0 趋势下，怎么靠短直联动与私域经营实现高客单变现",
-        "想直接看淳子现场拆解真实案例，照着学底层思路"
-      ]
+      num: "14",
+      section: "2027，如何破局",
+      type: "multi-detailed",
+      maxSelect: 3,
+      badge: "最多选 3 项 · 必答",
+      title: "12 月 31 日的闭门分享，你最希望淳子重点讲到哪些内容？",
+      items: [
+        { value: "趋势判断：2027 年女性 IP 的新机会", title: "趋势判断", desc: "2027 年女性 IP 的新机会" },
+        { value: "平台选择：小红书、视频号、抖音如何选择", title: "平台选择", desc: "小红书、视频号、抖音如何选择" },
+        { value: "价值定位：找到自己的独特优势和商业价值", title: "价值定位", desc: "找到自己的独特优势和商业价值" },
+        { value: "风格定位：面相气质、皮相质感、骨相叙事", title: "风格定位", desc: "面相气质、皮相质感、骨相叙事" },
+        { value: "客群定位：如何吸引精准、高价值客户", title: "客群定位", desc: "如何吸引精准、高价值客户" },
+        { value: "个人叙事：如何打造有辨识度的个人品牌", title: "个人叙事", desc: "如何打造有辨识度的个人品牌" },
+        { value: "内容选题：如何持续创作高质量内容", title: "内容选题", desc: "如何持续创作高质量内容" },
+        { value: "短视频拍摄：镜头表现力与画面高级感", title: "短视频拍摄", desc: "镜头表现力与画面高级感" },
+        { value: "AI 赋能：如何用 AI 提升创作效率", title: "AI 赋能", desc: "如何用 AI 提升创作效率" },
+        { value: "直播表达：如何建立直播间的吸引力和信任感", title: "直播表达", desc: "如何建立直播间的吸引力和信任感" },
+        { value: "产品设计：如何把经验和能力产品化", title: "产品设计", desc: "如何把经验和能力产品化" },
+        { value: "销售转化：如何实现高质量成交", title: "销售转化", desc: "如何实现高质量成交" },
+        { value: "私域经营：朋友圈、社群与长期客户经营", title: "私域经营", desc: "朋友圈、社群与长期客户经营" },
+        { value: "社交资本：如何通过 IP 链接优质人脉与资源", title: "社交资本", desc: "如何通过 IP 链接优质人脉与资源" }
+      ],
+      quote: "看清时代的方向，走出自己的路。"
     },
     {
       id: "q15",
-      num: "Q15",
-      section: "四 · 商业变现与闭门期待",
+      num: "15",
+      section: "2027，如何破局",
       type: "final",
-      optional: true,
-      badge: "选填 · 直接问淳子",
-      title: "如果此刻我就坐在你对面，你最想让我帮你拍板哪一个具体问题？",
-      prompt: "淳子会挑典型问题在闭门现场拆解，如果想优先看到你的问题，可顺手留下称呼（全部选填，可直接点完成）。"
+      badge: "填写 · 必答",
+      title: "2027 年，如果你的个人 IP 真正做起来了，你最希望自己的生活发生什么变化？",
+      prompt: "可以是收入、事业、生活方式，也可以是你一直渴望成为的那个自己。",
+      quote: "别急着用今天的条件，去限制明天的想象。"
     }
   ];
 
@@ -248,23 +350,22 @@
   const progressFill = document.getElementById("progressFill");
   const questionNumber = document.getElementById("questionNumber");
   const questionTypeBadge = document.getElementById("questionTypeBadge");
+  const selectedCounter = document.getElementById("selectedCounter");
   const questionTitle = document.getElementById("questionTitle");
   const questionPrompt = document.getElementById("questionPrompt");
   const questionBody = document.getElementById("questionBody");
   const insightNote = document.getElementById("insightNote");
   const prevBtn = document.getElementById("prevBtn");
-  const skipBtn = document.getElementById("skipBtn");
   const nextBtn = document.getElementById("nextBtn");
 
   const syncStatusBar = document.getElementById("syncStatusBar");
   const retryRow = document.getElementById("retryRow");
   const retrySubmitBtn = document.getElementById("retrySubmitBtn");
-  const resultBadge = document.getElementById("resultBadge");
-  const resultTitle = document.getElementById("resultTitle");
-  const resultIntro = document.getElementById("resultIntro");
-  const echoBlocker = document.getElementById("echoBlocker");
-  const echoGoal = document.getElementById("echoGoal");
-  const echoImpression = document.getElementById("echoImpression");
+  const echoStage = document.getElementById("echoStage");
+  const echoStyle = document.getElementById("echoStyle");
+  const echoTrait = document.getElementById("echoTrait");
+  const echoTopics = document.getElementById("echoTopics");
+  const echoVision = document.getElementById("echoVision");
   const saveCardBtn = document.getElementById("saveCardBtn");
   const restartBtn = document.getElementById("restartBtn");
 
@@ -317,12 +418,18 @@
   }
 
   function computeSegment() {
-    const q01 = state.answers.q01 || "";
-    const q02 = Array.isArray(state.answers.q02) ? state.answers.q02 : [];
-    const hasTriedInQ02 = q02.some((item) => !item.startsWith("还没正式开拍"));
-    if (q01 && q01 !== UNSTARTED_OPTION) return "已尝试主力";
-    if (hasTriedInQ02) return "已尝试主力";
-    return "未启动增量";
+    const q04 = state.answers.q04 || "";
+    if (q04 === "完全没有，最近开始感兴趣") return "未启动增量";
+    return "已尝试主力";
+  }
+
+  function updateSelectedCounter(count, maxSelect) {
+    if (typeof count === "number") {
+      selectedCounter.textContent = maxSelect ? `已选 ${count} / ${maxSelect} 项` : `已选 ${count} 项`;
+      selectedCounter.classList.remove("hidden");
+    } else {
+      selectedCounter.classList.add("hidden");
+    }
   }
 
   function renderQuestion() {
@@ -338,6 +445,7 @@
     questionNumber.textContent = q.num;
     questionTypeBadge.textContent = q.badge;
     questionTitle.textContent = q.title;
+    selectedCounter.classList.add("hidden");
 
     if (q.prompt) {
       questionPrompt.textContent = q.prompt;
@@ -346,8 +454,8 @@
       questionPrompt.classList.add("hidden");
     }
 
-    if (q.insightHtml) {
-      insightNote.innerHTML = q.insightHtml;
+    if (q.quote) {
+      insightNote.textContent = q.quote;
       insightNote.classList.remove("hidden");
     } else {
       insightNote.classList.add("hidden");
@@ -356,17 +464,52 @@
     prevBtn.style.visibility = state.currentIndex === 0 ? "hidden" : "visible";
     questionBody.innerHTML = "";
 
-    if (q.type === "single") {
+    if (q.type === "text") {
+      renderText(q);
+    } else if (q.type === "single") {
       renderSingle(q);
     } else if (q.type === "multi") {
       renderMulti(q);
+    } else if (q.type === "multi-grouped") {
+      renderMultiGrouped(q);
+    } else if (q.type === "multi-detailed") {
+      renderMultiDetailed(q);
     } else if (q.type === "final") {
       renderFinal(q);
     }
   }
 
+  function renderText(q) {
+    nextBtn.classList.remove("hidden");
+    nextBtn.textContent = "下一题 →";
+
+    const input = document.createElement("input");
+    input.type = "text";
+    input.className = "editorial-input";
+    input.maxLength = 60;
+    input.placeholder = q.placeholder || "请填写";
+    input.value = state.answers[q.id] || "";
+
+    const sync = () => {
+      const val = input.value.trim();
+      state.answers[q.id] = val;
+      nextBtn.disabled = val.length === 0;
+      saveLocal();
+    };
+
+    sync();
+    input.addEventListener("input", sync);
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !nextBtn.disabled) {
+        e.preventDefault();
+        goNext();
+      }
+    });
+
+    questionBody.appendChild(input);
+  }
+
   function renderSingle(q) {
-    skipBtn.classList.add("hidden");
     const currentVal = state.answers[q.id];
     const hasAnswered = Boolean(currentVal);
 
@@ -403,15 +546,17 @@
   }
 
   function renderMulti(q) {
-    skipBtn.classList.add("hidden");
     nextBtn.classList.remove("hidden");
     nextBtn.textContent = "下一题 →";
 
     let selected = Array.isArray(state.answers[q.id]) ? [...state.answers[q.id]] : [];
-    nextBtn.disabled = selected.length === 0;
+    const otherKey = `${q.id}_other`;
 
     const wrap = document.createElement("div");
-    wrap.className = "options-list";
+    wrap.className = q.grid === 2 ? "options-grid-2" : "options-list";
+
+    let otherWrap = null;
+    let otherInput = null;
 
     const syncUI = () => {
       wrap.querySelectorAll(".option-btn").forEach((btn) => {
@@ -419,6 +564,13 @@
         btn.classList.toggle("selected", selected.includes(val));
       });
       state.answers[q.id] = selected;
+      updateSelectedCounter(selected.length, q.maxSelect);
+
+      const hasOther = q.allowOther && selected.includes("其他");
+      if (otherWrap) {
+        otherWrap.classList.toggle("hidden", !hasOther);
+      }
+
       nextBtn.disabled = selected.length === 0;
       saveLocal();
     };
@@ -435,50 +587,179 @@
           syncUI();
           return;
         }
-        if (selected.length >= (q.maxSelect || 2)) {
-          showToast(`这道题最多选择 ${q.maxSelect || 2} 项哦`);
+        if (q.maxSelect && selected.length >= q.maxSelect) {
+          showToast(`这道题最多选择 ${q.maxSelect} 项哦`);
           return;
         }
         selected.push(opt);
         syncUI();
+        if (opt === "其他" && otherInput) {
+          setTimeout(() => otherInput.focus(), 60);
+        }
       });
       wrap.appendChild(btn);
     });
 
     questionBody.appendChild(wrap);
+
+    if (q.allowOther) {
+      otherWrap = document.createElement("div");
+      otherWrap.className = "other-input-wrap" + (selected.includes("其他") ? "" : " hidden");
+      otherInput = document.createElement("input");
+      otherInput.type = "text";
+      otherInput.maxLength = 60;
+      otherInput.className = "editorial-input";
+      otherInput.placeholder = q.otherPlaceholder || "请补充具体内容";
+      otherInput.value = state.answers[otherKey] || "";
+      otherInput.addEventListener("input", () => {
+        state.answers[otherKey] = otherInput.value.trim();
+        saveLocal();
+      });
+      otherWrap.appendChild(otherInput);
+      questionBody.appendChild(otherWrap);
+    }
+
+    syncUI();
+  }
+
+  function renderMultiGrouped(q) {
+    nextBtn.classList.remove("hidden");
+    nextBtn.textContent = "下一题 →";
+
+    let selected = Array.isArray(state.answers[q.id]) ? [...state.answers[q.id]] : [];
+
+    const container = document.createElement("div");
+    container.className = "option-group-wrap";
+
+    const syncUI = () => {
+      container.querySelectorAll(".option-btn").forEach((btn) => {
+        const val = btn.dataset.val;
+        btn.classList.toggle("selected", selected.includes(val));
+      });
+      state.answers[q.id] = selected;
+      updateSelectedCounter(selected.length, q.maxSelect);
+      nextBtn.disabled = selected.length === 0;
+      saveLocal();
+    };
+
+    q.groups.forEach((grp) => {
+      const grpEl = document.createElement("div");
+      const titleEl = document.createElement("p");
+      titleEl.className = "option-group-title";
+      titleEl.textContent = grp.label;
+      grpEl.appendChild(titleEl);
+
+      const listEl = document.createElement("div");
+      listEl.className = "options-list";
+
+      grp.items.forEach((item) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn multi" + (selected.includes(item.value) ? " selected" : "");
+        btn.dataset.val = item.value;
+        btn.innerHTML = item.desc
+          ? `<span class="option-marker">✓</span><span class="option-text-col"><span class="option-main">${item.title}</span><span class="option-desc">${item.desc}</span></span>`
+          : `<span class="option-marker">✓</span><span class="option-main">${item.title}</span>`;
+        btn.addEventListener("click", () => {
+          if (selected.includes(item.value)) {
+            selected = selected.filter((v) => v !== item.value);
+          } else {
+            selected.push(item.value);
+          }
+          syncUI();
+        });
+        listEl.appendChild(btn);
+      });
+
+      grpEl.appendChild(listEl);
+      container.appendChild(grpEl);
+    });
+
+    questionBody.appendChild(container);
+    syncUI();
+  }
+
+  function renderMultiDetailed(q) {
+    nextBtn.classList.remove("hidden");
+    nextBtn.textContent = "下一题 →";
+
+    let selected = Array.isArray(state.answers[q.id]) ? [...state.answers[q.id]] : [];
+
+    const listEl = document.createElement("div");
+    listEl.className = "options-list";
+
+    const syncUI = () => {
+      listEl.querySelectorAll(".option-btn").forEach((btn) => {
+        const val = btn.dataset.val;
+        btn.classList.toggle("selected", selected.includes(val));
+      });
+      state.answers[q.id] = selected;
+      updateSelectedCounter(selected.length, q.maxSelect);
+      nextBtn.disabled = selected.length === 0;
+      saveLocal();
+    };
+
+    q.items.forEach((item) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "option-btn multi" + (selected.includes(item.value) ? " selected" : "");
+      btn.dataset.val = item.value;
+      btn.innerHTML = `<span class="option-marker">✓</span><span class="option-text-col"><span class="option-main">${item.title}</span><span class="option-desc">${item.desc}</span></span>`;
+      btn.addEventListener("click", () => {
+        if (selected.includes(item.value)) {
+          selected = selected.filter((v) => v !== item.value);
+          syncUI();
+          return;
+        }
+        if (q.maxSelect && selected.length >= q.maxSelect) {
+          showToast(`这道题最多选择 ${q.maxSelect} 项哦`);
+          return;
+        }
+        selected.push(item.value);
+        syncUI();
+      });
+      listEl.appendChild(btn);
+    });
+
+    questionBody.appendChild(listEl);
+    syncUI();
   }
 
   function renderFinal() {
-    skipBtn.classList.add("hidden");
     nextBtn.classList.remove("hidden");
-    nextBtn.disabled = false;
-    nextBtn.textContent = "完成并生成预备卡 ◆";
+    nextBtn.textContent = "完成并生成定位卡 ◆";
 
     const stack = document.createElement("div");
     stack.className = "field-stack";
 
     const qGroup = document.createElement("div");
-    qGroup.innerHTML = `<label class="field-label" for="finalQuestionInput">最想问淳子的具体问题（选填）</label>`;
+    qGroup.innerHTML = `<label class="field-label" for="finalVisionInput">写下你最希望发生的变化（必答）</label>`;
     const textarea = document.createElement("textarea");
-    textarea.id = "finalQuestionInput";
+    textarea.id = "finalVisionInput";
     textarea.className = "editorial-textarea";
-    textarea.maxLength = 300;
-    textarea.placeholder = "比如：我平时做的是 XX／擅长 XX，现在卡在 XX，想知道怎么定自己的风格和变现路径？";
-    textarea.value = state.answers.q15_question || "";
-    textarea.addEventListener("input", () => {
-      state.answers.q15_question = textarea.value.trim();
+    textarea.maxLength = 500;
+    textarea.placeholder = "比如：拥有一份真正属于自己的体面事业、稳稳吸引到同频高价值客户、用自己的能力获得更大的时间与经济自由…";
+    textarea.value = state.answers.q15 || "";
+
+    const sync = () => {
+      const val = textarea.value.trim();
+      state.answers.q15 = val;
+      nextBtn.disabled = val.length === 0;
       saveLocal();
-    });
+    };
+
+    sync();
+    textarea.addEventListener("input", sync);
     qGroup.appendChild(textarea);
 
     const nickGroup = document.createElement("div");
-    nickGroup.innerHTML = `<label class="field-label" for="nickInput">你的微信昵称（选填，方便闭门优先回应你的问题）</label>`;
+    nickGroup.innerHTML = `<label class="field-label" for="nickInput">你的微信昵称 <span class="field-label-optional">（选填，方便闭门备课对应你的情况）</span></label>`;
     const nickInput = document.createElement("input");
     nickInput.id = "nickInput";
     nickInput.type = "text";
     nickInput.maxLength = 40;
     nickInput.className = "editorial-input";
-    nickInput.placeholder = "例如：林夏（只想匿名可直接留空）";
+    nickInput.placeholder = "例如：林夏（可留空匿名提交）";
     nickInput.value = state.answers.q15_nickname || "";
     nickInput.addEventListener("input", () => {
       state.answers.q15_nickname = nickInput.value.trim();
@@ -486,24 +767,8 @@
     });
     nickGroup.appendChild(nickInput);
 
-    const accGroup = document.createElement("div");
-    accGroup.innerHTML = `<label class="field-label" for="accInput">视频号／抖音昵称（选填，没有可留空）</label>`;
-    const accInput = document.createElement("input");
-    accInput.id = "accInput";
-    accInput.type = "text";
-    accInput.maxLength = 60;
-    accInput.className = "editorial-input";
-    accInput.placeholder = "例如：视频号「林夏生活志」";
-    accInput.value = state.answers.q15_account || "";
-    accInput.addEventListener("input", () => {
-      state.answers.q15_account = accInput.value.trim();
-      saveLocal();
-    });
-    accGroup.appendChild(accInput);
-
     stack.appendChild(qGroup);
     stack.appendChild(nickGroup);
-    stack.appendChild(accGroup);
     questionBody.appendChild(stack);
   }
 
@@ -526,32 +791,39 @@
     }
   }
 
+  function formatWithOther(arr, otherText) {
+    if (!Array.isArray(arr) || arr.length === 0) return [];
+    return arr.map((item) => (item === "其他" && otherText ? `其他（${otherText}）` : item));
+  }
+
   function renderResultCard() {
     const segment = computeSegment();
     state.answers.segment = segment;
 
-    if (segment === "已尝试主力") {
-      resultBadge.textContent = "◆ 风格定位自测完成 · 破局预备卡";
-      resultTitle.textContent = "你不是没努力，是「风格定位」没找对";
-      resultIntro.textContent =
-        "你已经做过尝试、学过方法甚至花过钱，却始终没跑出想要的结果——你的卡点早就不在剪辑和技巧上，而在最底层的「风格定位」没立住。只要把 IP 定位、风格塑造与商业变现一次连成线，之前攒下的所有经验都会瞬间盘活。";
-    } else {
-      resultBadge.textContent = "◆ 风格定位自测完成 · 起跑预备卡";
-      resultTitle.textContent = "先定准「风格型 IP」，少走弯路更快起跑";
-      resultIntro.textContent =
-        "很多人没定好风格就盲目开拍，拍二三十条没反馈就把心力耗光了。你现在从零起步反而是好事——先把面相、皮相、骨相与个人变现路径一次定准，不用硬演别人，第一条就能稳稳走出属于自己的品牌辨识度。";
-    }
+    const city = state.answers.q01 || "";
+    const age = state.answers.q02 || "";
+    const stage = state.answers.q04 || "准备开启个人 IP";
+    const domains = formatWithOther(state.answers.q05, state.answers.q05_other);
+    const styles = Array.isArray(state.answers.q12) ? state.answers.q12 : [];
+    const traits = Array.isArray(state.answers.q13) ? state.answers.q13 : [];
+    const topics = Array.isArray(state.answers.q14) ? state.answers.q14 : [];
+    const vision = state.answers.q15 || "";
 
-    const q02Arr = Array.isArray(state.answers.q02) ? state.answers.q02 : [];
-    echoBlocker.textContent = q02Arr.length ? q02Arr.join("；") : "待闭门现场拆解";
-    echoGoal.textContent = state.answers.q13 || "跑通属于自己的风格型 IP 变现路径";
-    echoImpression.textContent = state.answers.q07 || "待闭门一起看清";
+    echoStage.textContent = [city, age, stage].filter(Boolean).join(" · ");
+
+    const domainPreview = domains.slice(0, 3).join(" / ");
+    const stylePreview = styles.slice(0, 2).map((s) => s.split("，")[0]).join(" / ");
+    echoStyle.textContent = [domainPreview, stylePreview].filter(Boolean).join(" ｜ ") || "待闭门一起定准";
+
+    echoTrait.textContent = traits.slice(0, 3).join(" · ") || "待闭门一起发掘";
+    echoTopics.textContent = topics.map((t) => t.split("：")[0]).join(" · ") || "12.31 闭门现场揭晓";
+    echoVision.textContent = vision || "用自己的能力获得更大的自由";
   }
 
   async function doCloudSubmit() {
     retryRow.classList.add("hidden");
     syncStatusBar.className = "sync-status-bar syncing";
-    syncStatusBar.textContent = "正在为你生成预备卡并提交给淳子团队…";
+    syncStatusBar.textContent = "正在为你生成定位卡并提交给淳子团队…";
     syncStatusBar.classList.remove("hidden");
 
     const res = await window.SurveyBackend.submitResponse(state.answers);
@@ -608,16 +880,16 @@
       } else {
         const a = document.createElement("a");
         a.href = dataUrl;
-        a.download = "捕梦商学-风格型IP闭门预备卡.png";
+        a.download = "风格型IP-1231定位自测卡.png";
         a.click();
-        showToast("已为你保存预备卡长图");
+        showToast("已为你保存专属定位卡长图");
       }
     } catch (e) {
       console.error(e);
       showToast("生成失败，可以直接手机截屏保存哦");
     } finally {
       saveCardBtn.disabled = false;
-      saveCardBtn.textContent = "生成预备卡长图（长按可保存相册）";
+      saveCardBtn.textContent = "生成专属定位卡长图（长按可保存相册）";
     }
   }
 
@@ -626,9 +898,9 @@
     const cached = loadLocal();
     if (cached && (cached.completed || cached.currentIndex > 0)) {
       resumeText.textContent = cached.completed
-        ? "你之前已经完成过这份自测，可以直接查看预备卡或重新自测。"
+        ? "你之前已经完成过这份定位自测，可以直接查看定位卡或重新自测。"
         : `你上次停在第 ${cached.currentIndex + 1} 题，要接着填完吗？`;
-      resumeContinueBtn.textContent = cached.completed ? "查看我的预备卡" : "接着上次继续填";
+      resumeContinueBtn.textContent = cached.completed ? "查看我的定位卡" : "接着上次继续填";
       resumeModal.classList.remove("hidden");
       return;
     }
