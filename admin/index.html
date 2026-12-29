@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DREAM CATCHER · 淳子｜风格型 IP 自测管理后台</title>
+  <title>SIGNATURE STYLE · 淳子｜风格型 IP 定位自测后台</title>
   <link rel="stylesheet" href="./admin.css" />
 </head>
 <body>
@@ -11,8 +11,8 @@
     <!-- 登录面板 -->
     <section id="loginView" class="login-wrap">
       <div class="card login-card">
-        <p class="kicker">DREAM CATCHER · 淳子｜内部管理后台</p>
-        <h1 class="login-title">风格型 IP 自测看板</h1>
+        <p class="kicker">SIGNATURE STYLE · 淳子｜内部管理后台</p>
+        <h1 class="login-title">12.31 定位自测看板</h1>
         <p class="login-desc">仅限汤汤与淳子授权账号登录查看。游客前端仅支持提交，无法读取任何数据。</p>
 
         <form id="loginForm" class="login-form">
@@ -39,12 +39,12 @@
     <section id="dashboardView" class="dashboard hidden">
       <header class="dash-header">
         <div>
-          <p class="kicker">DREAM CATCHER · 淳子｜风格型 IP 个人品牌塑造与商业私享</p>
-          <h1 class="dash-title">风格定位自测数据看板</h1>
+          <p class="kicker">SIGNATURE STYLE · 淳子｜12.31 闭门直播</p>
+          <h1 class="dash-title">风格型 IP 定位自测数据看板</h1>
         </div>
         <div class="header-actions">
           <button id="refreshBtn" class="btn btn-ghost" type="button">刷新数据</button>
-          <button id="copyAiBtn" class="btn btn-rose-outline" type="button">一键复制脱敏汇总（喂 AI 写开场）</button>
+          <button id="copyAiBtn" class="btn btn-rose-outline" type="button">一键复制脱敏汇总（喂 AI 备课）</button>
           <button id="exportCsvBtn" class="btn btn-primary" type="button">导出 CSV / Excel</button>
           <button id="logoutBtn" class="btn btn-ghost" type="button">退出</button>
         </div>
@@ -57,15 +57,15 @@
           <strong id="statTotal" class="stat-value">0</strong>
         </div>
         <div class="card stat-card">
-          <span class="stat-label">核心已尝试主力（已在做/学过课/拍过）</span>
+          <span class="stat-label">新版 15 题回收（v4）</span>
+          <strong id="statV4" class="stat-value">0</strong>
+        </div>
+        <div class="card stat-card">
+          <span class="stat-label">已尝试 / 学过课 / 有基础</span>
           <strong id="statMain" class="stat-value">0</strong>
         </div>
         <div class="card stat-card">
-          <span class="stat-label">留了微信昵称</span>
-          <strong id="statContact" class="stat-value">0</strong>
-        </div>
-        <div class="card stat-card">
-          <span class="stat-label">写了具体提问（Q15）</span>
+          <span class="stat-label">填写了 2027 愿景（Q15）</span>
           <strong id="statQuotes" class="stat-value">0</strong>
         </div>
       </div>
@@ -73,14 +73,18 @@
       <!-- 备课高频统计面板 -->
       <section class="card analytics-card">
         <div class="section-head">
-          <h2>核心选题与卡点实时分布（备课速览）</h2>
+          <h2>核心画像与备课重点实时分布</h2>
           <div class="tab-pills" id="chartTabs">
-            <button type="button" class="tab-pill active" data-field="q04_help_types">Q02 真实踩坑（多选）</button>
-            <button type="button" class="tab-pill" data-field="q01_stage">Q01 阶段分布</button>
-            <button type="button" class="tab-pill" data-field="q10_session_topics">Q14 最想听懂（多选）</button>
-            <button type="button" class="tab-pill" data-field="q02_hope">Q13 商业变现期待</button>
-            <button type="button" class="tab-pill" data-field="q07_first_impression">Q07 面相第一眼</button>
-            <button type="button" class="tab-pill" data-field="q09_story_angle">Q12 个人叙事壁垒</button>
+            <button type="button" class="tab-pill active" data-field="q14">Q14 闭门最想听</button>
+            <button type="button" class="tab-pill" data-field="q04">Q04 IP 经验</button>
+            <button type="button" class="tab-pill" data-field="q02">Q02 年龄段</button>
+            <button type="button" class="tab-pill" data-field="q03">Q03 行业状态</button>
+            <button type="button" class="tab-pill" data-field="q05">Q05 定位领域</button>
+            <button type="button" class="tab-pill" data-field="q07">Q07 核心客群</button>
+            <button type="button" class="tab-pill" data-field="q08">Q08 变现方式</button>
+            <button type="button" class="tab-pill" data-field="q10">Q10 打造平台</button>
+            <button type="button" class="tab-pill" data-field="q12">Q12 穿搭风格</button>
+            <button type="button" class="tab-pill" data-field="q13">Q13 潜力特质</button>
           </div>
         </div>
         <div id="chartBars" class="chart-bars"></div>
@@ -89,11 +93,11 @@
       <!-- 筛选条 -->
       <section class="card filter-card">
         <div class="filter-row">
-          <input id="searchInput" type="search" class="search-input" placeholder="搜索微信昵称、账号名、提问关键词…" />
+          <input id="searchInput" type="search" class="search-input" placeholder="搜索城市、微信昵称、行业、定位领域或 2027 愿景…" />
           <select id="segmentFilter" class="filter-select">
-            <option value="">全部人群分流</option>
-            <option value="已尝试主力">核心已尝试主力</option>
-            <option value="未启动增量">未启动增量</option>
+            <option value="">全部经验分层</option>
+            <option value="已尝试主力">已尝试 / 学过课 / 有基础</option>
+            <option value="未启动增量">完全零基础 / 刚感兴趣</option>
           </select>
           <select id="statusFilter" class="filter-select">
             <option value="">全部跟进状态</option>
@@ -104,12 +108,12 @@
             <option value="已报6980">已报6980</option>
           </select>
           <label class="checkbox-pill">
-            <input id="onlyContactCheck" type="checkbox" />
-            <span>仅看留了昵称</span>
+            <input id="onlyV4Check" type="checkbox" />
+            <span>仅看新版 v4</span>
           </label>
           <label class="checkbox-pill">
-            <input id="onlyQuoteCheck" type="checkbox" />
-            <span>仅看写了提问</span>
+            <input id="onlyContactCheck" type="checkbox" />
+            <span>仅看留了昵称</span>
           </label>
         </div>
       </section>
@@ -148,7 +152,7 @@
         </div>
         <div class="follow-field grow">
           <label for="detailNoteInput">内部备注（备课拆解 / 500 元 1v1 重点）</label>
-          <input id="detailNoteInput" type="text" class="search-input" placeholder="例如：学过两门课拍过视频，高意向 1v1 诊断" />
+          <input id="detailNoteInput" type="text" class="search-input" placeholder="例如：35-44岁美业创业者，想做私域与高客单变现" />
         </div>
         <button id="saveFollowBtn" type="button" class="btn btn-primary btn-sm">保存标记</button>
       </div>

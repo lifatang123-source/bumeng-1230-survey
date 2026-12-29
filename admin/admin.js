@@ -16,7 +16,7 @@
 
   let isDemoMode = false;
   let allRows = [];
-  let activeChartField = "q04_help_types";
+  let activeChartField = "q14";
   let currentDetailRow = null;
 
   const loginView = document.getElementById("loginView");
@@ -27,11 +27,10 @@
   const loginError = document.getElementById("loginError");
   const loginBtn = document.getElementById("loginBtn");
   const demoBanner = document.getElementById("demoBanner");
-  const enterDemoBtn = document.getElementById("enterDemoBtn");
 
   const statTotal = document.getElementById("statTotal");
+  const statV4 = document.getElementById("statV4");
   const statMain = document.getElementById("statMain");
-  const statContact = document.getElementById("statContact");
   const statQuotes = document.getElementById("statQuotes");
 
   const chartTabs = document.getElementById("chartTabs");
@@ -40,8 +39,8 @@
   const searchInput = document.getElementById("searchInput");
   const segmentFilter = document.getElementById("segmentFilter");
   const statusFilter = document.getElementById("statusFilter");
+  const onlyV4Check = document.getElementById("onlyV4Check");
   const onlyContactCheck = document.getElementById("onlyContactCheck");
-  const onlyQuoteCheck = document.getElementById("onlyQuoteCheck");
   const filteredCount = document.getElementById("filteredCount");
   const responseGrid = document.getElementById("responseGrid");
 
@@ -88,13 +87,33 @@
       .replace(/"/g, "&quot;");
   }
 
+  function isV4Row(row) {
+    return (row.form_version || "").startsWith("v4");
+  }
+
   function getSegment(row) {
     if (row.raw_answers && row.raw_answers.segment) return row.raw_answers.segment;
     if (row.q06_target_person === "已尝试主力" || row.q06_target_person === "未启动增量") {
       return row.q06_target_person;
     }
-    if ((row.q01_stage || "").includes("还没")) return "未启动增量";
+    const st = row.q01_stage || "";
+    if (st.includes("完全没有") || st.includes("还没")) return "未启动增量";
     return "已尝试主力";
+  }
+
+  function getFieldValuesForChart(row, field) {
+    const raw = row.raw_answers || {};
+    if (isV4Row(row)) {
+      const val = raw[field];
+      if (Array.isArray(val)) return val;
+      if (val) return [val];
+      return [];
+    }
+    // 兼容旧版数据映射
+    if (field === "q14") return Array.isArray(row.q10_session_topics) ? row.q10_session_topics : [];
+    if (field === "q04") return row.q01_stage ? [row.q01_stage] : [];
+    if (field === "q05") return Array.isArray(row.q04_help_types) ? row.q04_help_types : [];
+    return [];
   }
 
   async function loadRows() {
@@ -113,23 +132,22 @@
 
   function renderStats() {
     statTotal.textContent = allRows.length;
+    statV4.textContent = allRows.filter((r) => isV4Row(r)).length;
     statMain.textContent = allRows.filter((r) => getSegment(r) === "已尝试主力").length;
-    statContact.textContent = allRows.filter((r) => (r.wechat_nickname || "").trim() !== "").length;
     statQuotes.textContent = allRows.filter((r) => (r.q11_question_to_chunzi || "").trim() !== "").length;
   }
 
   function renderChart() {
     const counts = {};
-    const total = allRows.length || 1;
-    allRows.forEach((row) => {
-      const val = row[activeChartField];
-      if (Array.isArray(val)) {
-        val.forEach((item) => {
-          if (item) counts[item] = (counts[item] || 0) + 1;
-        });
-      } else if (val) {
-        counts[val] = (counts[val] || 0) + 1;
-      }
+    const v4Only = onlyV4Check.checked;
+    const pool = v4Only ? allRows.filter(isV4Row) : allRows;
+    const total = pool.length || 1;
+
+    pool.forEach((row) => {
+      const vals = getFieldValuesForChart(row, activeChartField);
+      vals.forEach((item) => {
+        if (item) counts[item] = (counts[item] || 0) + 1;
+      });
     });
 
     const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]);
@@ -160,22 +178,25 @@
     const kw = (searchInput.value || "").trim().toLowerCase();
     const seg = segmentFilter.value;
     const st = statusFilter.value;
+    const onlyV4 = onlyV4Check.checked;
     const onlyContact = onlyContactCheck.checked;
-    const onlyQuote = onlyQuoteCheck.checked;
 
     return allRows.filter((r) => {
+      if (onlyV4 && !isV4Row(r)) return false;
       if (seg && getSegment(r) !== seg) return false;
       if (st && (r.follow_up_status || "未标记") !== st) return false;
       if (onlyContact && !(r.wechat_nickname || "").trim()) return false;
-      if (onlyQuote && !(r.q11_question_to_chunzi || "").trim()) return false;
       if (kw) {
+        const raw = r.raw_answers || {};
         const blob = [
           r.wechat_nickname,
           r.account_handle,
           r.q11_question_to_chunzi,
           r.internal_note,
           r.q03_blocker,
-          r.q01_stage
+          r.q01_stage,
+          r.q05_asked_quote,
+          JSON.stringify(raw)
         ]
           .filter(Boolean)
           .join(" ")
@@ -197,23 +218,31 @@
 
     responseGrid.innerHTML = rows
       .map((r) => {
-        const name = (r.wechat_nickname || "").trim() || "匿名姐妹";
+        const raw = r.raw_answers || {};
+        const isV4 = isV4Row(r);
+        const city = isV4 ? (raw.q01 || "") : "";
+        const age = isV4 ? (raw.q02 || "") : "";
+        const name = (r.wechat_nickname || "").trim() || (city ? `${city}姐妹` : "匿名姐妹");
         const seg = getSegment(r);
         const status = r.follow_up_status || "未标记";
         const isHigh = status !== "未标记";
         const quote = (r.q11_question_to_chunzi || "").trim();
+        const subMeta = [formatDateTime(r.submitted_at), city, age, isV4 ? "v4" : (r.form_version || "旧版")]
+          .filter(Boolean)
+          .join(" · ");
+
         return `
           <article class="resp-card" data-id="${escapeHtml(r.id)}">
             <div class="resp-top">
               <span class="resp-name">${escapeHtml(name)}</span>
               <span class="status-badge ${isHigh ? "highlight" : ""}">${escapeHtml(status)}</span>
             </div>
-            <div class="resp-time">${formatDateTime(r.submitted_at)}${r.account_handle ? " · " + escapeHtml(r.account_handle) : ""}</div>
+            <div class="resp-time">${escapeHtml(subMeta)}</div>
             <div class="resp-tags">
               <span class="mini-tag ${seg === "已尝试主力" ? "seg-main" : ""}">${escapeHtml(seg)}</span>
-              ${r.q07_first_impression ? `<span class="mini-tag">面相：${escapeHtml(r.q07_first_impression.slice(0, 8))}</span>` : ""}
+              ${r.q01_stage ? `<span class="mini-tag">${escapeHtml(r.q01_stage.slice(0, 12))}</span>` : ""}
             </div>
-            ${quote ? `<p class="resp-quote">“${escapeHtml(quote)}”</p>` : `<p class="resp-quote" style="color:var(--muted);">卡点：${escapeHtml(r.q03_blocker || r.q01_stage || "—")}</p>`}
+            ${quote ? `<p class="resp-quote">“${escapeHtml(quote)}”</p>` : `<p class="resp-quote" style="color:var(--muted);">领域：${escapeHtml((r.q04_help_types || []).slice(0, 3).join(" / ") || "—")}</p>`}
           </article>
         `;
       })
@@ -233,43 +262,63 @@
     renderList();
   }
 
+  function joinVal(v) {
+    if (Array.isArray(v)) return v.join("；");
+    return v || "—";
+  }
+
   function openDetail(row) {
     currentDetailRow = row;
     const raw = row.raw_answers || {};
-    const isV2 = (row.form_version || "").startsWith("v2") || (row.form_version || "").startsWith("v3") || Boolean(raw.q13 || raw.q14);
+    const isV4 = isV4Row(row);
+    const isV2V3 = (row.form_version || "").startsWith("v2") || (row.form_version || "").startsWith("v3");
 
-    detailTitle.textContent = (row.wechat_nickname || "").trim() || "匿名姐妹";
-    detailSub.textContent = `${getSegment(row)} ｜ 提交于 ${formatDateTime(row.submitted_at)}${row.account_handle ? " ｜ 账号：" + row.account_handle : ""}`;
+    const titleFallback = isV4 && raw.q01 ? `${raw.q01}姐妹` : "匿名姐妹";
+    detailTitle.textContent = (row.wechat_nickname || "").trim() || titleFallback;
+    detailSub.textContent = `${getSegment(row)} ｜ 提交于 ${formatDateTime(row.submitted_at)}${isV4 && raw.q01 ? " ｜ 城市：" + raw.q01 : ""}`;
     detailStatusSelect.value = row.follow_up_status || "未标记";
     detailNoteInput.value = row.internal_note || "";
 
-    const fields = isV2
-      ? [
-          ["人群分流", getSegment(row)],
-          ["Q01 自媒体当前阶段", raw.q01 || row.q01_stage],
-          ["Q02 最戳中的真实处境（多选）", (raw.q02 || row.q04_help_types || []).join("；")],
-          ["Q03 最羡慕的账号状态", raw.q03],
-          ["Q04 抄爆款模板的体验", raw.q04 || row.q05_asked_quote],
-          ["Q05 拍视频最怕的画面", raw.q05],
-          ["Q06 连发 3 个月最扛不住的做法", raw.q06],
-          ["Q07 面相① · 静音 3 秒第一印象", raw.q07 || row.q07_first_impression],
-          ["Q08 面相② · 自然聊天表达劲儿", raw.q08],
-          ["Q09 皮相① · 衣橱与出镜统一度", raw.q09],
-          ["Q10 皮相② · 理想镜头画面质感", raw.q10 || row.q08_visual_scene],
-          ["Q11 骨相① · 别人怎么向朋友介绍你", raw.q11],
-          ["Q12 骨相② · 《超强个人 IP 叙事文档》壁垒", raw.q12 || row.q09_story_angle],
-          ["Q13 商业变现期待", raw.q13 || row.q02_hope],
-          ["Q14 闭门最想听懂的两件事（多选）", (raw.q14 || row.q10_session_topics || []).join("；")],
-          ["Q15 直接问淳子的具体问题", raw.q15_question || row.q11_question_to_chunzi || "（未填）"]
-        ]
-      : [
-          ["Q01 当前进度（旧版）", row.q01_stage],
-          ["Q02 最盼望的改变", row.q02_hope],
-          ["Q03 最大卡点", row.q03_blocker],
-          ["Q07 面相第一眼", row.q07_first_impression],
-          ["Q10 最想听懂", (row.q10_session_topics || []).join("；")],
-          ["Q11 提问", row.q11_question_to_chunzi || "（未填）"]
-        ];
+    let fields = [];
+    if (isV4) {
+      fields = [
+        ["01 所在城市", raw.q01],
+        ["02 年龄段", raw.q02],
+        ["03 行业及职业状态", joinVal(raw.q03)],
+        ["04 个人 IP 经验", raw.q04],
+        ["05 希望定位的领域", joinVal(raw.q05)],
+        ["06 希望通过个人 IP 获得什么", joinVal(raw.q06)],
+        ["07 希望吸引的核心客群", joinVal(raw.q07)],
+        ["08 希望的变现方式", joinVal(raw.q08)],
+        ["09 平时最熟悉常用的平台", joinVal(raw.q09)],
+        ["10 希望打造个人 IP 的平台", joinVal(raw.q10)],
+        ["11 希望的内容表达形式", joinVal(raw.q11)],
+        ["12 日常穿搭风格", joinVal(raw.q12)],
+        ["13 最有潜力被放大的个人特质", joinVal(raw.q13)],
+        ["14 12.31 闭门最想听的内容（最多 3 项）", joinVal(raw.q14)],
+        ["15 2027 希望生活发生什么变化", raw.q15 || row.q11_question_to_chunzi]
+      ];
+    } else if (isV2V3) {
+      fields = [
+        ["版本", row.form_version],
+        ["Q01 自媒体当前阶段", raw.q01 || row.q01_stage],
+        ["Q02 最戳中的真实处境", joinVal(raw.q02 || row.q04_help_types)],
+        ["Q07 面相第一眼", raw.q07 || row.q07_first_impression],
+        ["Q12 个人叙事壁垒", raw.q12 || row.q09_story_angle],
+        ["Q13 商业变现期待", raw.q13 || row.q02_hope],
+        ["Q14 闭门最想听懂", joinVal(raw.q14 || row.q10_session_topics)],
+        ["Q15 具体提问", raw.q15_question || row.q11_question_to_chunzi || "（未填）"]
+      ];
+    } else {
+      fields = [
+        ["Q01 当前进度（旧版）", row.q01_stage],
+        ["Q02 最盼望的改变", row.q02_hope],
+        ["Q03 最大卡点", row.q03_blocker],
+        ["Q07 面相第一眼", row.q07_first_impression],
+        ["Q10 最想听懂", joinVal(row.q10_session_topics)],
+        ["Q11 提问", row.q11_question_to_chunzi || "（未填）"]
+      ];
+    }
 
     detailBody.innerHTML = fields
       .map(
@@ -325,77 +374,89 @@
   }
 
   function buildAnonymizedAiSummary() {
-    const countMap = (getter) => {
+    const v4Rows = allRows.filter(isV4Row);
+    const pool = v4Rows.length ? v4Rows : allRows;
+    const total = pool.length || 1;
+
+    const countField = (field) => {
       const m = {};
-      allRows.forEach((r) => {
-        const v = getter(r);
-        if (Array.isArray(v)) v.forEach((x) => { if (x) m[x] = (m[x] || 0) + 1; });
-        else if (v) m[v] = (m[v] || 0) + 1;
+      pool.forEach((r) => {
+        const vals = getFieldValuesForChart(r, field);
+        vals.forEach((x) => {
+          if (x) m[x] = (m[x] || 0) + 1;
+        });
       });
       return Object.entries(m)
         .sort((a, b) => b[1] - a[1])
-        .map(([k, v]) => `- ${k}：${v} 人（${Math.round((v / (allRows.length || 1)) * 100)}%）`)
+        .map(([k, v]) => `- ${k}：${v} 人（${Math.round((v / total) * 100)}%）`)
         .join("\n");
     };
 
-    const q15List = allRows
+    const visions = pool
       .map((r) => (r.q11_question_to_chunzi || "").trim())
       .filter(Boolean)
       .map((t, i) => `${i + 1}. ${t}`)
       .join("\n");
 
-    return `【捕梦商学闭门分享｜15 题风格定位自测脱敏汇总】
-有效答卷总数：${allRows.length} 份（已去除全部微信昵称与账号信息）
-其中「核心已尝试主力」：${allRows.filter((r) => getSegment(r) === "已尝试主力").length} 人，「未启动增量」：${allRows.filter((r) => getSegment(r) === "未启动增量").length} 人
+    return `【Signature Style 风格型 IP｜12.31 闭门定位自测脱敏汇总】
+统计样本：${pool.length} 份（已去除全部微信昵称）
 
-一、Q01 自媒体阶段分布：
-${countMap((r) => r.q01_stage) || "无"}
+一、Q02 年龄段分布：
+${countField("q02") || "无"}
 
-二、Q02 最戳中的真实处境／踩坑（多选）：
-${countMap((r) => r.q04_help_types) || "无"}
+二、Q03 行业及职业状态分布：
+${countField("q03") || "无"}
 
-三、Q04 抄爆款模板体验分布：
-${countMap((r) => (r.raw_answers && r.raw_answers.q04) || r.q05_asked_quote) || "无"}
+三、Q04 个人 IP 经验分布：
+${countField("q04") || "无"}
 
-四、Q07 面相第一眼气场分布：
-${countMap((r) => r.q07_first_impression) || "无"}
+四、Q05 希望定位的领域（多选）：
+${countField("q05") || "无"}
 
-五、Q12 最想沉淀的数字资产壁垒分布：
-${countMap((r) => r.q09_story_angle) || "无"}
+五、Q07 希望吸引的核心客群（多选）：
+${countField("q07") || "无"}
 
-六、Q13 最想通过自媒体拿到的结果分布：
-${countMap((r) => r.q02_hope) || "无"}
+六、Q08 希望的变现方式（多选）：
+${countField("q08") || "无"}
 
-七、Q14 闭门最想听懂的问题（多选）：
-${countMap((r) => r.q10_session_topics) || "无"}
+七、Q10 希望打造 IP 的平台（多选）：
+${countField("q10") || "无"}
 
-八、Q15 匿名真实提问摘录：
-${q15List || "暂无填写"}`;
+八、Q12 日常穿搭风格（多选）：
+${countField("q12") || "无"}
+
+九、Q13 最有潜力被放大的特质（多选）：
+${countField("q13") || "无"}
+
+十、Q14 12.31 闭门最想听的内容（最多 3 项）：
+${countField("q14") || "无"}
+
+十一、Q15 2027 希望生活发生的变化（匿名原话）：
+${visions || "暂无填写"}`;
   }
 
   function exportCsv() {
     const headers = [
       "提交时间",
-      "人群分流",
+      "问卷版本",
       "跟进状态",
       "内部备注",
       "微信昵称",
-      "账号昵称",
-      "Q01阶段",
-      "Q02真实处境与踩坑",
-      "Q03羡慕的状态",
-      "Q04抄爆款体验",
-      "Q05最怕的画面",
-      "Q06最扛不住的做法",
-      "Q07面相第一眼",
-      "Q08自然表达劲儿",
-      "Q09衣橱出镜统一度",
-      "Q10理想画面质感",
-      "Q11推荐记忆点",
-      "Q12数字资产壁垒",
-      "Q13最想拿到结果",
-      "Q14闭门最想听懂",
-      "Q15问淳子的具体问题"
+      "01城市",
+      "02年龄段",
+      "03行业与职业状态",
+      "04个人IP经验",
+      "05希望定位领域",
+      "06希望获得什么",
+      "07目标核心客群",
+      "08希望变现方式",
+      "09常用平台",
+      "10希望打造平台",
+      "11内容表达形式",
+      "12日常穿搭风格",
+      "13最有潜力特质",
+      "14闭门最想听(最多3项)",
+      "15_2027生活变化愿景"
     ];
 
     const csvCell = (val) => {
@@ -406,29 +467,29 @@ ${q15List || "暂无填写"}`;
     const lines = [headers.map(csvCell).join(",")];
     allRows.forEach((r) => {
       const raw = r.raw_answers || {};
+      const isV4 = isV4Row(r);
       lines.push(
         [
           formatDateTime(r.submitted_at),
-          getSegment(r),
+          r.form_version || "v1",
           r.follow_up_status || "未标记",
           r.internal_note || "",
           r.wechat_nickname || "",
-          r.account_handle || "",
-          raw.q01 || r.q01_stage,
-          raw.q02 || r.q04_help_types,
-          raw.q03,
-          raw.q04 || r.q05_asked_quote,
-          raw.q05,
-          raw.q06,
-          raw.q07 || r.q07_first_impression,
-          raw.q08,
-          raw.q09,
-          raw.q10 || r.q08_visual_scene,
-          raw.q11,
-          raw.q12 || r.q09_story_angle,
-          raw.q13 || r.q02_hope,
-          raw.q14 || r.q10_session_topics,
-          raw.q15_question || r.q11_question_to_chunzi
+          isV4 ? raw.q01 : "",
+          isV4 ? raw.q02 : "",
+          isV4 ? raw.q03 : "",
+          isV4 ? raw.q04 : r.q01_stage,
+          isV4 ? raw.q05 : r.q04_help_types,
+          isV4 ? raw.q06 : r.q02_hope,
+          isV4 ? raw.q07 : "",
+          isV4 ? raw.q08 : "",
+          isV4 ? raw.q09 : "",
+          isV4 ? raw.q10 : "",
+          isV4 ? raw.q11 : "",
+          isV4 ? raw.q12 : r.q07_first_impression,
+          isV4 ? raw.q13 : r.q09_story_angle,
+          isV4 ? raw.q14 : r.q10_session_topics,
+          isV4 ? raw.q15 : r.q11_question_to_chunzi
         ]
           .map(csvCell)
           .join(",")
@@ -439,7 +500,7 @@ ${q15List || "暂无填写"}`;
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `捕梦商学-风格自测回收-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.download = `风格型IP-1231定位自测回收-${new Date().toISOString().slice(0, 10)}.csv`;
     a.click();
     URL.revokeObjectURL(url);
     showToast("CSV 表格已导出");
@@ -485,9 +546,15 @@ ${q15List || "暂无填写"}`;
     });
   });
 
-  [searchInput, segmentFilter, statusFilter, onlyContactCheck, onlyQuoteCheck].forEach((el) => {
-    el.addEventListener("input", renderList);
-    el.addEventListener("change", renderList);
+  [searchInput, segmentFilter, statusFilter, onlyV4Check, onlyContactCheck].forEach((el) => {
+    el.addEventListener("input", () => {
+      renderChart();
+      renderList();
+    });
+    el.addEventListener("change", () => {
+      renderChart();
+      renderList();
+    });
   });
 
   refreshBtn.addEventListener("click", loadRows);
@@ -495,7 +562,7 @@ ${q15List || "暂无填写"}`;
     const text = buildAnonymizedAiSummary();
     try {
       await navigator.clipboard.writeText(text);
-      showToast("已复制 15 题脱敏汇总，可直接发给 AI 写 Day 1 开场！");
+      showToast("已复制新版 15 题脱敏汇总，可直接喂给 AI 备课！");
     } catch (e) {
       showToast("复制失败，请检查浏览器剪贴板权限");
     }
