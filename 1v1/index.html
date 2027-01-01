@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>个人 IP 定位 · 一对一咨询前问卷｜捕梦商学 · 淳子</title>
+  <meta name="description" content="Signature Style 风格型 IP · 个人 IP 定位一对一咨询前问卷。共 20 题，见面之前，先理清你手里的积累与风格方向。" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="./1v1.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="bg-watermark">SIGNATURE</div>
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+  </div>
+
+  <main class="page-shell">
+    <!-- 1. 落地封面页 -->
+    <section id="introView" class="view active">
+      <div class="editorial-card intro-card">
+        <div class="card-watermark" aria-hidden="true">1v1</div>
+
+        <header class="brand-lockup">
+          <div class="brand-left">
+            <span class="brand-en">DREAM<br />CATCHER</span>
+            <span class="brand-sep" aria-hidden="true"></span>
+            <span class="brand-name">淳子</span>
+          </div>
+          <span class="brand-tag">SIGNATURE STYLE · 1V1</span>
+        </header>
+
+        <div class="hero-banner">
+          <p class="hero-script">Signature Style</p>
+          <h1 class="hero-title">
+            <span class="hero-brand-line">风格型 <em class="hero-ip-accent">IP</em></span>
+          </h1>
+          <p class="hero-sub-line hero-sub-1v1">个人 IP 定位 · 一对一咨询前问卷</p>
+          <p class="hero-schedule">1 对 1 深度风格定位诊断 &nbsp;·&nbsp; 学员专属课前档案</p>
+        </div>
+
+        <div class="letter-box">
+          <p class="letter-lead">你好，我是淳子，捕梦商学创始人。</p>
+          <p class="letter-headline">连续创业 12 年，我越来越相信，一个女人值得用自己的名字做一份事业。</p>
+          <p>过去三年，我带着捕梦商学的团队做 MCN，专注女性 IP，深耕女性内在成长赛道。我们服务的行业涵盖美业、教培、心理疗愈等。</p>
+          <p>我们为想转型的女性梳理方向，帮助 30+ 女性从副业起步，开辟第二条职业曲线。我们也打造女性创始人 IP，让客户因为认同她的眼光和标准，选择她的品牌。</p>
+          <p>一条视频只有一分钟，撑起这一分钟的，可能是你十年的积累。我希望这些积累能跟着你的名字走，让未来的你，有更多选择。</p>
+          <p class="letter-tip">共 20 题，前 19 题勾选，最后一题写下你想问我的话。填完后会自动同步给淳子，也可以直接保存专属档案卡私发给 Mia。</p>
+        </div>
+
+        <div class="meta-pills">
+          <span class="pill">共 20 题 · 19 勾 1 写</span>
+          <span class="pill">约 4 分钟</span>
+          <span class="pill">生成 1v1 咨询档案卡</span>
+        </div>
+
+        <button id="startBtn" class="btn btn-primary btn-full" type="button">
+          <span>开始填写咨询前问卷</span>
+          <span class="btn-arrow">→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. 逐题答题页 -->
+    <section id="quizView" class="view">
+      <div class="quiz-topbar">
+        <span id="sectionTag" class="section-tag">01 · 你最想为自己争取什么？</span>
+        <span id="progressCount" class="progress-count">01 / 20</span>
+      </div>
+
+      <div class="progress-track" aria-hidden="true">
+        <div id="progressFill" class="progress-fill" style="width: 5%"></div>
+      </div>
+
+      <article class="editorial-card question-card">
+        <!-- 章节导语 / 课程排期插卡（按需显示，如第 12 题前与第 18 题前） -->
+        <div id="contextBanner" class="context-banner hidden"></div>
+
+        <div class="question-meta-row">
+          <span id="questionNumber" class="q-num">01</span>
+          <span id="questionTypeBadge" class="q-type-badge">最多选 3 项</span>
+          <span id="selectedCounter" class="q-selected-count hidden"></span>
+        </div>
+
+        <h2 id="questionTitle" class="question-title"></h2>
+        <p id="questionPrompt" class="question-prompt hidden"></p>
+
+        <div id="questionBody" class="question-body"></div>
+
+        <div id="insightNote" class="insight-note hidden"></div>
+
+        <footer class="quiz-actions">
+          <button id="prevBtn" class="btn btn-ghost" type="button">← 上一题</button>
+          <div class="quiz-actions-right">
+            <button id="nextBtn" class="btn btn-primary" type="button">下一题 →</button>
+          </div>
+        </footer>
+      </article>
+    </section>
+
+    <!-- 3. 提交后专属 1v1 咨询档案卡页 -->
+    <section id="resultView" class="view">
+      <div id="syncStatusBar" class="sync-status-bar hidden"></div>
+      <div id="retryRow" class="hidden" style="margin-bottom: 12px;">
+        <button id="retrySubmitBtn" class="btn btn-ghost btn-full" type="button">重新同步到云端后台</button>
+      </div>
+
+      <div class="save-banner">
+        <span>◆ 答卷已同步给淳子；你也可以点下方<strong>「生成档案长图」</strong>保存并私发给 Mia 确认档期</span>
+      </div>
+
+      <div id="captureCard" class="editorial-card result-card">
+        <header class="brand-lockup compact">
+          <div class="brand-left">
+            <span class="brand-en">SIGNATURE<br />STYLE</span>
+            <span class="brand-sep" aria-hidden="true"></span>
+            <span class="brand-name">风格型 IP</span>
+          </div>
+          <span class="brand-tag">1V1 咨询档案卡</span>
+        </header>
+
+        <div id="resultBadge" class="result-badge">◆ 咨询前问卷已完成</div>
+        <h1 id="resultTitle" class="result-title">谢谢你认真梳理了一遍自己。</h1>
+        <p id="resultIntro" class="result-intro">淳子会在一对一之前仔细看完你的这份档案，见面时我们直接从你最想弄明白的那件事聊起。</p>
+
+        <!-- 浅银珍珠质感回执面板（全量核心要点，方便发给 Mia 和淳子一眼看懂） -->
+        <div class="summary-echo">
+          <div class="echo-row">
+            <span class="echo-label">▸ 学员昵称 &amp; 当前身份</span>
+            <span id="echoIdentity" class="echo-value">—</span>
+          </div>
+          <div class="echo-row">
+            <span class="echo-label">▸ 最想争取的目标 &amp; 三个月期待</span>
+            <span id="echoGoal" class="echo-value">—</span>
+          </div>
+          <div class="echo-row">
+            <span class="echo-label">▸ 复利能力 &amp; 风格底色（面相 · 皮相 · 骨相）</span>
+            <span id="echoStyle" class="echo-value">—</span>
+          </div>
+          <div class="echo-row">
+            <span class="echo-label">▸ 短视频阶段 &amp; 直播私域卡点</span>
+            <span id="echoBlocker" class="echo-value">—</span>
+          </div>
+          <div class="echo-row">
+            <span class="echo-label">▸ 这次 1v1 最想带走的答案</span>
+            <span id="echoOneAnswer" class="echo-value echo-highlight">—</span>
+          </div>
+          <div class="echo-row">
+            <span class="echo-label">▸ 2 月长沙小班课最想带走的成果</span>
+            <span id="echoCourse" class="echo-value">—</span>
+          </div>
+          <div class="echo-row">
+            <span class="echo-label">▸ 给淳子的留言（见面从这里聊起）</span>
+            <span id="echoMessage" class="echo-value echo-vision">—</span>
+          </div>
+        </div>
+
+        <div class="fill-blank-box">
+          <p class="blank-eyebrow">SIGNATURE STYLE · 1 对 1 定位咨询</p>
+          <p class="blank-line">一条视频只有一分钟，撑起这一分钟的，可能是你十年的积累。</p>
+          <p class="blank-sub">时间和经验，是一个人最大的复利。我们见面聊。</p>
+        </div>
+
+        <footer class="card-signature">
+          <span>SIGNATURE STYLE &nbsp;/&nbsp; 1 对 1 定位咨询</span>
+          <span class="sig-mark">by 淳子</span>
+        </footer>
+      </div>
+
+      <div class="result-actions">
+        <button id="saveCardBtn" class="btn btn-primary btn-full" type="button">生成 1v1 档案长图（长按保存发给 Mia）</button>
+        <button id="copyTextBtn" class="btn btn-secondary btn-full" type="button">一键复制完整 20 题答卷（直接粘给 Mia）</button>
+        <button id="editAnswersBtn" class="btn btn-ghost btn-full" type="button">返回修改刚才的选项</button>
+      </div>
+      <p class="save-tip">点击上方按钮生成图片后，<strong>长按屏幕上的图片</strong>即可保存到相册，直接私发给助理 Mia</p>
+    </section>
+  </main>
+
+  <!-- 恢复进度轻弹窗 -->
+  <div id="resumeModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="resumeTitle">
+    <div class="modal-card">
+      <h3 id="resumeTitle" class="modal-title">检测到你上次的填写记录</h3>
+      <p id="resumeText" class="modal-desc">你可以接着上次继续填，或者重新开始。</p>
+      <div class="modal-actions">
+        <button id="resumeContinueBtn" class="btn btn-primary btn-full" type="button">继续上次进度</button>
+        <button id="resumeRestartBtn" class="btn btn-ghost btn-full" type="button">重新开始</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 微信内长按保存图片预览弹窗 -->
+  <div id="imagePreviewModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card image-preview-card">
+      <div class="preview-hint-pill">👆 请长按下方图片 → 点「保存图片」私发给 Mia</div>
+      <img id="previewImg" class="preview-img" alt="风格型 IP 一对一咨询档案卡" />
+      <p class="preview-sub-hint">长按上方图片可保存到手机相册，直接转发给助理 Mia</p>
+      <button id="closePreviewBtn" class="btn btn-ghost btn-full" type="button">保存好了，关闭</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="../vendor/supabase.min.js"></script>
+  <script src="../vendor/html2canvas.min.js"></script>
+  <script src="../config.js"></script>
+  <script src="./1v1-backend.js"></script>
+  <script src="./1v1-app.js"></script>
+</body>
+</html>

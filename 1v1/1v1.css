@@ -1,0 +1,127 @@
+/* 1v1 咨询前问卷专属增强样式（基于 ../styles.css 银黑莓果系统） */
+
+.hero-sub-1v1 {
+  letter-spacing: 0.1em;
+  font-size: 17.5px;
+}
+
+.letter-tip {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(232, 54, 122, 0.28);
+  color: #f3c4d6 !important;
+  font-size: 13px !important;
+}
+
+/* 章节导语与 2 月小班课排期卡片 */
+.context-banner {
+  margin-bottom: 18px;
+  padding: 14px 15px;
+  border-radius: 12px;
+  background: linear-gradient(155deg, rgba(232, 54, 122, 0.14) 0%, rgba(255, 255, 255, 0.03) 100%);
+  border: 1px solid rgba(232, 54, 122, 0.34);
+  border-left: 3px solid var(--rose);
+}
+
+.ctx-eyebrow {
+  margin: 0 0 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--rose-bright);
+  text-transform: uppercase;
+}
+
+.ctx-story p {
+  margin: 0 0 6px;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: #e6e4ee;
+}
+
+.ctx-story p:last-child {
+  margin-bottom: 0;
+}
+
+.ctx-course-title {
+  margin: 0 0 10px;
+  font-family: var(--font-serif);
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.03em;
+}
+
+.ctx-course-title .price {
+  color: var(--rose-bright);
+}
+
+.ctx-schedule-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 9px;
+}
+
+.ctx-schedule-row {
+  display: grid;
+  grid-template-columns: 98px 1fr;
+  gap: 8px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #dcd9e6;
+}
+
+.ctx-schedule-date {
+  font-weight: 700;
+  color: #ffa7c6;
+  white-space: nowrap;
+}
+
+.ctx-course-foot {
+  margin: 0;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 12px;
+  color: #bdb8c9;
+}
+
+/* 次级按钮（一键复制完整文字） */
+.btn-secondary {
+  background: rgba(232, 54, 122, 0.14);
+  color: #ff9bc1;
+  border: 1px solid rgba(232, 54, 122, 0.45);
+}
+
+.btn-secondary:hover {
+  background: rgba(232, 54, 122, 0.22);
+}
+
+/* 回执卡高亮句 */
+.echo-highlight {
+  color: #be1f5d !important;
+  font-weight: 700 !important;
+}
+
+/* 确保带描述的多选项排版舒展 */
+.option-btn .option-text-col {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: left;
+}
+
+.option-btn .option-main {
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.option-btn .option-desc {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+.option-btn.selected .option-desc {
+  color: #f3dce5;
+}

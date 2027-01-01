@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIGNATURE STYLE · 淳子｜1v1 咨询前问卷专属后台</title>
+  <link rel="stylesheet" href="../../admin/admin.css" />
+</head>
+<body>
+  <div class="admin-shell">
+    <!-- 登录面板 -->
+    <section id="loginView" class="login-wrap">
+      <div class="card login-card">
+        <p class="kicker">SIGNATURE STYLE · 淳子｜1v1 咨询档案后台</p>
+        <h1 class="login-title">1 对 1 咨询前问卷看板</h1>
+        <p class="login-desc">使用与 12.31 看板相同的管理员邮箱密码登录。本页仅展示 500 元定金学员的 20 题 1v1 咨询前答卷。</p>
+
+        <form id="loginForm" class="login-form">
+          <div class="form-group">
+            <label for="emailInput">管理员邮箱</label>
+            <input id="emailInput" type="email" required placeholder="输入 Supabase 管理员邮箱" autocomplete="username" />
+          </div>
+          <div class="form-group">
+            <label for="passwordInput">密码</label>
+            <input id="passwordInput" type="password" required placeholder="输入管理员密码" autocomplete="current-password" />
+          </div>
+          <p id="loginError" class="error-msg hidden"></p>
+          <button id="loginBtn" type="submit" class="btn btn-primary btn-full">登录 1v1 后台</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 主看板 -->
+    <section id="dashboardView" class="dashboard hidden">
+      <header class="dash-header">
+        <div>
+          <p class="kicker">SIGNATURE STYLE · 淳子｜500 元 1v1 深度风格定位诊断</p>
+          <h1 class="dash-title">1 对 1 咨询前问卷专属档案库</h1>
+        </div>
+        <div class="header-actions">
+          <button id="refreshBtn" class="btn btn-ghost" type="button">刷新数据</button>
+          <button id="exportCsvBtn" class="btn btn-primary" type="button">导出 CSV / Excel</button>
+          <button id="logoutBtn" class="btn btn-ghost" type="button">退出</button>
+        </div>
+      </header>
+
+      <div class="stats-grid">
+        <div class="card stat-card">
+          <span class="stat-label">累计收到 1v1 档案</span>
+          <strong id="statTotal" class="stat-value">0</strong>
+        </div>
+        <div class="card stat-card">
+          <span class="stat-label">待咨询</span>
+          <strong id="statPending" class="stat-value">0</strong>
+        </div>
+        <div class="card stat-card">
+          <span class="stat-label">已咨询 · 跟进中</span>
+          <strong id="statFollow" class="stat-value">0</strong>
+        </div>
+        <div class="card stat-card">
+          <span class="stat-label">已转 6980 小班</span>
+          <strong id="statConverted" class="stat-value">0</strong>
+        </div>
+      </div>
+
+      <section class="card filter-card">
+        <div class="filter-row">
+          <input id="searchInput" type="search" class="search-input" placeholder="搜索学员微信昵称、身份、卡点或给淳子的留言…" />
+          <select id="statusFilter" class="filter-select">
+            <option value="">全部跟进状态</option>
+            <option value="未标记">未标记 / 待咨询</option>
+            <option value="已排期">已排期</option>
+            <option value="已咨询-跟进中">已咨询-跟进中</option>
+            <option value="已报6980">已报6980</option>
+            <option value="已退定金">已退定金</option>
+          </select>
+        </div>
+      </section>
+
+      <section>
+        <div class="list-meta">
+          <span id="filteredCount">共 0 份 1v1 档案</span>
+        </div>
+        <div id="responseGrid" class="response-grid"></div>
+      </section>
+    </section>
+  </div>
+
+  <!-- 学员 20 题完整详情弹窗 -->
+  <div id="detailModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="card detail-card">
+      <div class="detail-head">
+        <div>
+          <h3 id="detailTitle">学员档案详情</h3>
+          <p id="detailSub" class="detail-sub"></p>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button id="copyBriefBtn" type="button" class="btn btn-rose-outline btn-sm">一键复制发给淳子备课</button>
+          <button id="closeDetailBtn" type="button" class="btn btn-ghost btn-sm">关闭</button>
+        </div>
+      </div>
+
+      <div class="follow-box">
+        <div class="follow-field">
+          <label for="detailStatusSelect">转化进度</label>
+          <select id="detailStatusSelect" class="filter-select">
+            <option value="未标记">未标记 / 待咨询</option>
+            <option value="已排期">已排期</option>
+            <option value="已咨询-跟进中">已咨询-跟进中</option>
+            <option value="已报6980">已报6980</option>
+            <option value="已退定金">已退定金</option>
+          </select>
+        </div>
+        <div class="follow-field grow">
+          <label for="detailNoteInput">咨询排期与成交备注</label>
+          <input id="detailNoteInput" type="text" class="search-input" placeholder="例如：1月2日10:00腾讯会议，已发问卷，重点聊6980线下" />
+        </div>
+        <button id="saveFollowBtn" type="button" class="btn btn-primary btn-sm">保存</button>
+      </div>
+
+      <div id="detailBody" class="detail-body"></div>
+
+      <div class="detail-footer">
+        <button id="deleteRowBtn" type="button" class="btn btn-danger btn-sm">删除该测试记录</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="../../vendor/supabase.min.js"></script>
+  <script src="../../config.js"></script>
+  <script src="./admin.js"></script>
+</body>
+</html>
