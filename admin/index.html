@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SIGNATURE STYLE · 淳子｜风格型 IP 定位自测后台</title>
+  <title>SIGNATURE STYLE · 淳子｜1v1 咨询前问卷专属后台</title>
   <link rel="stylesheet" href="./admin.css" />
 </head>
 <body>
@@ -11,9 +11,9 @@
     <!-- 登录面板 -->
     <section id="loginView" class="login-wrap">
       <div class="card login-card">
-        <p class="kicker">SIGNATURE STYLE · 淳子｜内部管理后台</p>
-        <h1 class="login-title">12.31 定位自测看板</h1>
-        <p class="login-desc">仅限汤汤与淳子授权账号登录查看。游客前端仅支持提交，无法读取任何数据。</p>
+        <p class="kicker">SIGNATURE STYLE · 淳子｜1v1 咨询档案后台</p>
+        <h1 class="login-title">1 对 1 咨询前问卷看板</h1>
+        <p class="login-desc">使用与 12.31 看板相同的管理员邮箱密码登录。本页仅展示 500 元定金学员的 20 题 1v1 咨询前答卷。</p>
 
         <form id="loginForm" class="login-form">
           <div class="form-group">
@@ -25,13 +25,8 @@
             <input id="passwordInput" type="password" required placeholder="输入管理员密码" autocomplete="current-password" />
           </div>
           <p id="loginError" class="error-msg hidden"></p>
-          <button id="loginBtn" type="submit" class="btn btn-primary btn-full">登录后台</button>
+          <button id="loginBtn" type="submit" class="btn btn-primary btn-full">登录 1v1 后台</button>
         </form>
-
-        <div id="demoBanner" class="demo-banner hidden">
-          <p>检测到尚未配置 <code>config.js</code> 中的 Supabase 地址。</p>
-          <button id="enterDemoBtn" type="button" class="btn btn-ghost btn-full">先用演示数据预览后台界面</button>
-        </div>
       </div>
     </section>
 
@@ -39,128 +34,94 @@
     <section id="dashboardView" class="dashboard hidden">
       <header class="dash-header">
         <div>
-          <p class="kicker">SIGNATURE STYLE · 淳子｜12.31 闭门直播</p>
-          <h1 class="dash-title">风格型 IP 定位自测数据看板</h1>
+          <p class="kicker">SIGNATURE STYLE · 淳子｜500 元 1v1 深度风格定位诊断</p>
+          <h1 class="dash-title">1 对 1 咨询前问卷专属档案库</h1>
         </div>
         <div class="header-actions">
           <button id="refreshBtn" class="btn btn-ghost" type="button">刷新数据</button>
-          <button id="copyAiBtn" class="btn btn-rose-outline" type="button">一键复制脱敏汇总（喂 AI 备课）</button>
           <button id="exportCsvBtn" class="btn btn-primary" type="button">导出 CSV / Excel</button>
           <button id="logoutBtn" class="btn btn-ghost" type="button">退出</button>
         </div>
       </header>
 
-      <!-- 4 张核心统计卡 -->
       <div class="stats-grid">
         <div class="card stat-card">
-          <span class="stat-label">累计有效回收</span>
+          <span class="stat-label">累计收到 1v1 档案</span>
           <strong id="statTotal" class="stat-value">0</strong>
         </div>
         <div class="card stat-card">
-          <span class="stat-label">新版 15 题回收（v4）</span>
-          <strong id="statV4" class="stat-value">0</strong>
+          <span class="stat-label">待咨询</span>
+          <strong id="statPending" class="stat-value">0</strong>
         </div>
         <div class="card stat-card">
-          <span class="stat-label">已尝试 / 学过课 / 有基础</span>
-          <strong id="statMain" class="stat-value">0</strong>
+          <span class="stat-label">已咨询 · 跟进中</span>
+          <strong id="statFollow" class="stat-value">0</strong>
         </div>
         <div class="card stat-card">
-          <span class="stat-label">填写了 2027 愿景（Q15）</span>
-          <strong id="statQuotes" class="stat-value">0</strong>
+          <span class="stat-label">已转 6980 小班</span>
+          <strong id="statConverted" class="stat-value">0</strong>
         </div>
       </div>
 
-      <!-- 备课高频统计面板 -->
-      <section class="card analytics-card">
-        <div class="section-head">
-          <h2>核心画像与备课重点实时分布</h2>
-          <div class="tab-pills" id="chartTabs">
-            <button type="button" class="tab-pill active" data-field="q14">Q14 闭门最想听</button>
-            <button type="button" class="tab-pill" data-field="q04">Q04 IP 经验</button>
-            <button type="button" class="tab-pill" data-field="q02">Q02 年龄段</button>
-            <button type="button" class="tab-pill" data-field="q03">Q03 行业状态</button>
-            <button type="button" class="tab-pill" data-field="q05">Q05 定位领域</button>
-            <button type="button" class="tab-pill" data-field="q07">Q07 核心客群</button>
-            <button type="button" class="tab-pill" data-field="q08">Q08 变现方式</button>
-            <button type="button" class="tab-pill" data-field="q10">Q10 打造平台</button>
-            <button type="button" class="tab-pill" data-field="q12">Q12 穿搭风格</button>
-            <button type="button" class="tab-pill" data-field="q13">Q13 潜力特质</button>
-          </div>
-        </div>
-        <div id="chartBars" class="chart-bars"></div>
-      </section>
-
-      <!-- 筛选条 -->
       <section class="card filter-card">
         <div class="filter-row">
-          <input id="searchInput" type="search" class="search-input" placeholder="搜索城市、微信昵称、行业、定位领域或 2027 愿景…" />
-          <select id="segmentFilter" class="filter-select">
-            <option value="">全部经验分层</option>
-            <option value="已尝试主力">已尝试 / 学过课 / 有基础</option>
-            <option value="未启动增量">完全零基础 / 刚感兴趣</option>
-          </select>
+          <input id="searchInput" type="search" class="search-input" placeholder="搜索学员微信昵称、身份、卡点或给淳子的留言…" />
           <select id="statusFilter" class="filter-select">
             <option value="">全部跟进状态</option>
-            <option value="未标记">未标记</option>
-            <option value="高意向咨询">高意向咨询</option>
-            <option value="已约1v1">已约1v1</option>
-            <option value="已拍500诊断">已拍500诊断</option>
+            <option value="未标记">未标记 / 待咨询</option>
+            <option value="已排期">已排期</option>
+            <option value="已咨询-跟进中">已咨询-跟进中</option>
             <option value="已报6980">已报6980</option>
+            <option value="已退定金">已退定金</option>
           </select>
-          <label class="checkbox-pill">
-            <input id="onlyV4Check" type="checkbox" />
-            <span>仅看新版 v4</span>
-          </label>
-          <label class="checkbox-pill">
-            <input id="onlyContactCheck" type="checkbox" />
-            <span>仅看留了昵称</span>
-          </label>
         </div>
       </section>
 
-      <!-- 学员答卷卡片列表 -->
       <section>
         <div class="list-meta">
-          <span id="filteredCount">共 0 条记录</span>
+          <span id="filteredCount">共 0 份 1v1 档案</span>
         </div>
         <div id="responseGrid" class="response-grid"></div>
       </section>
     </section>
   </div>
 
-  <!-- 详情弹窗 -->
+  <!-- 学员 20 题完整详情弹窗 -->
   <div id="detailModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
     <div class="card detail-card">
       <div class="detail-head">
         <div>
-          <h3 id="detailTitle">答卷详情</h3>
+          <h3 id="detailTitle">学员档案详情</h3>
           <p id="detailSub" class="detail-sub"></p>
         </div>
-        <button id="closeDetailBtn" type="button" class="btn btn-ghost btn-sm">关闭</button>
+        <div style="display:flex;gap:8px;">
+          <button id="copyBriefBtn" type="button" class="btn btn-rose-outline btn-sm">一键复制发给淳子备课</button>
+          <button id="closeDetailBtn" type="button" class="btn btn-ghost btn-sm">关闭</button>
+        </div>
       </div>
 
       <div class="follow-box">
         <div class="follow-field">
-          <label for="detailStatusSelect">跟进标签</label>
+          <label for="detailStatusSelect">转化进度</label>
           <select id="detailStatusSelect" class="filter-select">
-            <option value="未标记">未标记</option>
-            <option value="高意向咨询">高意向咨询</option>
-            <option value="已约1v1">已约1v1</option>
-            <option value="已拍500诊断">已拍500诊断</option>
+            <option value="未标记">未标记 / 待咨询</option>
+            <option value="已排期">已排期</option>
+            <option value="已咨询-跟进中">已咨询-跟进中</option>
             <option value="已报6980">已报6980</option>
+            <option value="已退定金">已退定金</option>
           </select>
         </div>
         <div class="follow-field grow">
-          <label for="detailNoteInput">内部备注（备课拆解 / 500 元 1v1 重点）</label>
-          <input id="detailNoteInput" type="text" class="search-input" placeholder="例如：35-44岁美业创业者，想做私域与高客单变现" />
+          <label for="detailNoteInput">咨询排期与成交备注</label>
+          <input id="detailNoteInput" type="text" class="search-input" placeholder="例如：1月2日10:00腾讯会议，已发问卷，重点聊6980线下" />
         </div>
-        <button id="saveFollowBtn" type="button" class="btn btn-primary btn-sm">保存标记</button>
+        <button id="saveFollowBtn" type="button" class="btn btn-primary btn-sm">保存</button>
       </div>
 
       <div id="detailBody" class="detail-body"></div>
 
-      <div class="detail-foot">
-        <button id="deleteRowBtn" type="button" class="btn btn-danger btn-sm">删除此条测试/无效记录</button>
+      <div class="detail-footer">
+        <button id="deleteRowBtn" type="button" class="btn btn-danger btn-sm">删除该测试记录</button>
       </div>
     </div>
   </div>
